@@ -52,6 +52,10 @@ window/stretch/aspect="expand"
 
 export/convert_text_resources_to_binary=false
 
+[gui]
+
+theme/custom="res://UI/ClassicalTheme.tres"
+
 [input]
 
 pulse_right_chi={
@@ -93,7 +97,3 @@ locale/translations=PackedStringArray("res://Localization/translations.zh_CN.tra
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-
-[gui]
-
-theme/custom="res://UI/ClassicalTheme.tres"
