@@ -336,7 +336,7 @@ func _rebuild_book_list_for_search(preferred_book_id: String = "") -> int:
 		if new_entry_count > 0:
 			book_list.set_item_custom_fg_color(
 				item_index,
-				Color(1.0, 0.82, 0.32, 1.0)
+				Color(0.48, 0.13, 0.06, 1.0)
 			)
 
 		if query != "":
@@ -695,7 +695,7 @@ func _add_entry_list_item(entry: BookEntryData) -> void:
 	var item_index := entry_list.item_count - 1
 
 	if _is_unread_readable_entry(entry):
-		entry_list.set_item_custom_fg_color(item_index, Color(1.0, 0.82, 0.32, 1.0))
+		entry_list.set_item_custom_fg_color(item_index, Color(0.48, 0.13, 0.06, 1.0))
 		entry_list.set_item_tooltip(item_index, tr("UI_READ_BOOK_NEW_ENTRY_TOOLTIP"))
 
 

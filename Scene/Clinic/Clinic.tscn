@@ -178,6 +178,7 @@ z_index = 10
 color = Color(1.0627335, 0.9528078, 0.4920603, 1)
 
 [node name="NpcNameLabel" type="Label" parent="Background" unique_id=2033521846]
+theme_type_variation = &"LightLabel"
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 0
 offset_left = 750.0
@@ -191,6 +192,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NpcDialogueLabel" type="RichTextLabel" parent="Background" unique_id=286635915]
+theme_type_variation = &"LightRichText"
 layout_mode = 0
 offset_left = 700.0
 offset_top = 400.0
@@ -234,6 +236,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DayLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1631137196]
+theme_type_variation = &"OutlinedLightLabel"
 physics_interpolation_mode = 1
 layout_mode = 2
 size_flags_horizontal = 3
@@ -250,6 +253,7 @@ size_flags_stretch_ratio = 29.0
 theme_override_constants/separation = 8
 
 [node name="TimeLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/TimeDisplay" unique_id=583757275]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 25
@@ -265,6 +269,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="ReputationPoint" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=55916187]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_stretch_ratio = 2.0
@@ -272,6 +277,7 @@ theme_override_font_sizes/font_size = 25
 text = "UI_TOPBAR_REPUTATION_PLACEHOLDER"
 
 [node name="MoneyPoint" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1857329256]
+theme_type_variation = &"OutlinedLightLabel"
 visible = false
 layout_mode = 2
 size_flags_horizontal = 2
@@ -285,6 +291,7 @@ size_flags_stretch_ratio = 4.0
 theme_override_constants/separation = 4
 
 [node name="DebtLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=685171041]
+theme_type_variation = &"OutlinedLightLabel"
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
@@ -300,6 +307,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="LiangLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=207054282]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "UI_MONEY_LIANG_ZERO"
@@ -314,6 +322,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="WenLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=962271678]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "UI_MONEY_WEN_ZERO"

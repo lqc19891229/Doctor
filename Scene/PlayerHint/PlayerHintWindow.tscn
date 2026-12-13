@@ -26,6 +26,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_yhsif")
 layout_mode = 2
 
 [node name="MessageLabel" type="Label" parent="Panel/VBoxContainer" unique_id=25861724]
+theme_type_variation = &"LightLabel"
 custom_minimum_size = Vector2(552, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26

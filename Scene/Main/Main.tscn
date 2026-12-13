@@ -204,12 +204,14 @@ grow_vertical = 2
 theme_override_constants/separation = 18
 
 [node name="TitleLabel" type="Label" parent="MainMenuLayer/DifficultyPopup/VBoxContainer" unique_id=1887764914]
+theme_type_variation = &"LightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "UI_DIFFICULTY_TITLE"
 horizontal_alignment = 1
 
 [node name="InfoLabel" type="Label" parent="MainMenuLayer/DifficultyPopup/VBoxContainer" unique_id=531191614]
+theme_type_variation = &"LightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "UI_DIFFICULTY_INFO"
@@ -280,6 +282,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TitleLabel" type="Label" parent="MainMenuLayer/SaveSlotPopup/VBoxContainer" unique_id=2125707231]
+theme_type_variation = &"LightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "选择存档"

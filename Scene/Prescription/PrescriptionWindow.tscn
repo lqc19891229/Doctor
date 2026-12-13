@@ -42,6 +42,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 1.5
 
 [node name="Label" type="Label" parent="PrescriptionLayout/DiseaseSelectRow" unique_id=1198568759]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_xa6n0")
@@ -72,6 +73,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
 [node name="Label" type="Label" parent="PrescriptionLayout/PrescriptionView" unique_id=2088633422]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "UI_PRESCRIPTION_PRESCRIBE"

@@ -168,7 +168,7 @@ func _show_treatment_day(day: int) -> void:
 			var record: Dictionary = records[index]
 			var status := tr("UI_RECORDS_STATUS_SUCCESS") if bool(record.get("success", false)) else tr("UI_RECORDS_STATUS_NOT_CURED")
 			var grade := _localized_grade(_record_text(record, "grade", ""))
-			lines.append("\n%d. [font_size=22][color=#fff1c7]%s[/color][/font_size]  %s  ·  %s" % [
+			lines.append("\n%d. [font_size=22][color=#492814]%s[/color][/font_size]  %s  ·  %s" % [
 				index + 1,
 				_localized_record_patient(record),
 				status,
@@ -406,11 +406,11 @@ func _show_preset(index: int) -> void:
 		formula.formula_name
 	)
 	var lines: Array[String] = [
-		"[font_size=26][color=#e3b66b]%s[/color][/font_size]" % localized_formula_name,
+		"[font_size=26][color=#762e17]%s[/color][/font_size]" % localized_formula_name,
 		_preset_threshold_text(tr("UI_RECORDS_PRESET_PROGRESS_FMT")) % count,
 		tr("UI_RECORDS_PRESET_STATUS_FMT") % ["#9fe29f" if unlocked else "#c6ae83", status],
 		tr("UI_RECORDS_PRESET_INGREDIENTS"),
-		"[color=#e3d1aa]%s[/color]" % _formula_ingredients_text(formula)
+		"[color=#60452e]%s[/color]" % _formula_ingredients_text(formula)
 	]
 	preset_detail.text = "\n".join(lines)
 

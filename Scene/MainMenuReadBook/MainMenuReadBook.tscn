@@ -6,10 +6,10 @@
 [ext_resource type="Script" path="res://Scene/ClinicalLogWindow/ClassicalVerticalRichTextLabel.gd" id="4_vertical_text"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_book_title"]
-bg_color = Color(0.41960785, 0.27058825, 0.15686275, 1)
+bg_color = Color(0.82, 0.73, 0.57, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_entry_title"]
-bg_color = Color(0.41960785, 0.27058825, 0.15686275, 1)
+bg_color = Color(0.82, 0.73, 0.57, 1)
 
 [node name="MainMenuReadBook" type="Window"]
 visible = false
@@ -34,8 +34,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 tooltip_text = "UI_READ_BOOK_SEARCH_TOOLTIP"
-theme_override_colors/font_color = Color(0.9529412, 0.8862745, 0.74509805, 1)
-theme_override_colors/font_placeholder_color = Color(0.75, 0.7, 0.6, 1)
 theme_override_font_sizes/font_size = 23
 placeholder_text = "UI_READ_BOOK_SEARCH_PLACEHOLDER"
 clear_button_enabled = true
@@ -61,10 +59,6 @@ text = "UI_READ_BOOK_BOOK_LIST"
 [node name="BookList" type="ItemList" parent="MarginContainer/VBoxRoot/ContentRow/BookPanel/BookVBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.9529412, 0.8862745, 0.74509805, 1)
-theme_override_colors/font_hovered_color = Color(0.9529412, 0.8862745, 0.74509805, 1)
-theme_override_colors/font_hovered_selected_color = Color(0.9529412, 0.8862745, 0.74509805, 1)
-theme_override_colors/font_selected_color = Color(1, 0.956863, 0.839216, 1)
 theme_override_font_sizes/font_size = 25
 
 [node name="EntryPanel" type="PanelContainer" parent="MarginContainer/VBoxRoot/ContentRow"]
@@ -83,10 +77,6 @@ text = "UI_READ_BOOK_ENTRY_LIST"
 [node name="EntryList" type="ItemList" parent="MarginContainer/VBoxRoot/ContentRow/EntryPanel/EntryVBox"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.9529412, 0.8862745, 0.74509805, 1)
-theme_override_colors/font_hovered_color = Color(0.9529412, 0.8862745, 0.74509805, 1)
-theme_override_colors/font_hovered_selected_color = Color(0.9529412, 0.8862745, 0.74509805, 1)
-theme_override_colors/font_selected_color = Color(1, 0.956863, 0.839216, 1)
 theme_override_font_sizes/font_size = 25
 
 [node name="DetailPanel" type="PanelContainer" parent="MarginContainer/VBoxRoot/ContentRow"]
@@ -123,6 +113,7 @@ fixed_columns_per_page = 12
 layout_mode = 2
 
 [node name="InfoLabel" type="Label" parent="MarginContainer/VBoxRoot/BottomRow"]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
