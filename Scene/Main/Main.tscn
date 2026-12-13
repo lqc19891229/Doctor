@@ -10,13 +10,49 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l12wf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l12wf"]
-bg_color = Color(0, 0, 0, 0.9137255)
+bg_color = Color(0.055, 0.035, 0.022, 0.84)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7uor"]
-bg_color = Color(0, 0, 0, 0.9137255)
+bg_color = Color(0.055, 0.035, 0.022, 0.84)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qe3j"]
-bg_color = Color(0, 0, 0, 0.9137255)
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.91, 0.86, 0.74, 0.99)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.36, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.05, 0.025, 0.01, 0.4)
+shadow_size = 16
+shadow_offset = Vector2(0, 5)
+
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_card"]
+content_margin_left = 30.0
+content_margin_top = 26.0
+content_margin_right = 30.0
+content_margin_bottom = 26.0
+bg_color = Color(0.14, 0.09, 0.055, 0.93)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.73, 0.56, 0.31, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 18
+shadow_offset = Vector2(0, 5)
 
 [node name="Main" type="Node" unique_id=899515328]
 script = ExtResource("1_o28sc")
@@ -66,6 +102,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_l12wf")
+
+[node name="MenuCard" type="Panel" parent="MainMenuLayer/MenuPanel"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = 0.0
+offset_right = 205.0
+offset_bottom = 410.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_card")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuLayer/MenuPanel" unique_id=979900440]
 custom_minimum_size = Vector2(300, 360)
@@ -122,6 +172,20 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_l12wf")
+
+[node name="PopupCard" type="Panel" parent="MainMenuLayer/DifficultyPopup"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.0
+offset_top = -350.0
+offset_right = 470.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_card")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuLayer/DifficultyPopup" unique_id=1648362810]
 custom_minimum_size = Vector2(900, 650)
@@ -186,6 +250,20 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_v7uor")
+
+[node name="PopupCard" type="Panel" parent="MainMenuLayer/SaveSlotPopup"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -420.0
+offset_right = 520.0
+offset_bottom = 420.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_card")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuLayer/SaveSlotPopup" unique_id=1058110441]
 layout_mode = 1
@@ -314,7 +392,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.035, 0.022, 0.014, 0.78)
 
 [node name="CenterContainer" type="CenterContainer" parent="PauseMenuLayer/DarkBackground" unique_id=1443368335]
 layout_mode = 1

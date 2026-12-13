@@ -3,24 +3,24 @@
 [ext_resource type="Script" uid="uid://f7s4so1mqqxc" path="res://Scene/Records/RecordsWindow.gd" id="1_records"]
 
 [sub_resource type="StyleBoxFlat" id="StyleOuter"]
-bg_color = Color(0.141176, 0.0980392, 0.0784314, 1)
+bg_color = Color(0.9, 0.84, 0.71, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.482353, 0.356863, 0.231373, 1)
+border_color = Color(0.57, 0.4, 0.23, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleInner"]
-bg_color = Color(0.0901961, 0.0627451, 0.0509804, 1)
+bg_color = Color(0.96, 0.925, 0.84, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.384314, 0.282353, 0.184314, 1)
+border_color = Color(0.68, 0.53, 0.34, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -88,7 +88,7 @@ theme_override_constants/separation = 10
 
 [node name="Caption" type="Label" parent="RootPanel/MarginContainer/VBoxContainer/Tabs/TreatmentPage/LeftPanel/MarginContainer/Body" unique_id=1409187327]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.890196, 0.713726, 0.419608, 1)
+theme_override_colors/font_color = Color(0.36, 0.22, 0.12, 1)
 theme_override_font_sizes/font_size = 26
 text = "UI_RECORDS_TREATMENT_DATES"
 
@@ -96,7 +96,7 @@ text = "UI_RECORDS_TREATMENT_DATES"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.952941, 0.894118, 0.760784, 1)
+theme_override_colors/font_color = Color(0.22, 0.16, 0.11, 1)
 theme_override_colors/font_selected_color = Color(1, 0.956863, 0.839216, 1)
 theme_override_font_sizes/font_size = 18
 
@@ -205,7 +205,7 @@ columns = 4
 [node name="TotalPatientsLabel" type="Label" parent="RootPanel/MarginContainer/VBoxContainer/Tabs/StatsPage/StatsPanel/MarginContainer/StatsGrid" unique_id=1344819186]
 custom_minimum_size = Vector2(145, 48)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.776471, 0.682353, 0.513726, 1)
+theme_override_colors/font_color = Color(0.42, 0.32, 0.22, 1)
 theme_override_font_sizes/font_size = 20
 text = "UI_RECORDS_TOTAL_PATIENTS"
 vertical_alignment = 1
@@ -305,7 +305,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(170, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.623529, 0.886275, 0.623529, 1)
+theme_override_colors/font_color = Color(0.16, 0.38, 0.22, 1)
 theme_override_font_sizes/font_size = 24
 text = "UI_RECORDS_ZERO_MONEY"
 vertical_alignment = 1
@@ -323,7 +323,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(170, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.941176, 0.627451, 0.627451, 1)
+theme_override_colors/font_color = Color(0.58, 0.18, 0.15, 1)
 theme_override_font_sizes/font_size = 24
 text = "UI_RECORDS_ZERO_MONEY"
 vertical_alignment = 1
