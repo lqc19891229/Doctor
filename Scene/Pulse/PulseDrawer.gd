@@ -32,7 +32,7 @@ enum DrawMode {
 @export var cold_hot_value: float = 1.0
 @export var wet_dry_value: float = 1.0
 
-@export var pulse_color: Color = Color(0.95, 0.95, 0.95)
+@export var pulse_color: Color = Color("#721f19")
 @export var animate_wave: bool = true
 @export var point_count: int = 360
 @export var show_center_line: bool = true
@@ -161,7 +161,7 @@ func _draw_group_regions() -> void:
 			_draw_quarter_guides(target_rect)
 
 		# 外框分隔线
-		draw_rect(target_rect, Color(1, 1, 1, 0.08), false, 1.0)
+		draw_rect(target_rect, Color(0.33, 0.20, 0.12, 0.45), false, 1.0)
 
 
 # =========================================================
@@ -170,7 +170,7 @@ func _draw_group_regions() -> void:
 #       因此需要绘制 3 条水平线，位置分别在 1/4、1/2、3/4
 # =========================================================
 func _draw_quarter_guides(target_rect: Rect2) -> void:
-	var guide_color := Color(1, 1, 1, 0.08)
+	var guide_color := Color(0.33, 0.20, 0.12, 0.22)
 	var h := target_rect.size.y
 
 	var y1 := target_rect.position.y + h * 0.25
