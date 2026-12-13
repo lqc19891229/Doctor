@@ -77,6 +77,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
 [node name="FloatLabel" type="Label" parent="LayerTabs/右手脉象/RightHandLayout/RightLabelColumn" unique_id=1625807829]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25
@@ -85,6 +86,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RightChiLabel" type="Label" parent="LayerTabs/右手脉象/RightHandLayout/RightLabelColumn" unique_id=1324466226]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25
@@ -93,6 +95,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RightGuanLabel" type="Label" parent="LayerTabs/右手脉象/RightHandLayout/RightLabelColumn" unique_id=429314849]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25
@@ -101,6 +104,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RightCunLabel" type="Label" parent="LayerTabs/右手脉象/RightHandLayout/RightLabelColumn" unique_id=403704099]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25
@@ -141,6 +145,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
 [node name="FloatLabel" type="Label" parent="LayerTabs/左手脉象/LeftHandLayout/LeftLabelColumn" unique_id=635468915]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25
@@ -149,6 +154,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LeftChiLabel" type="Label" parent="LayerTabs/左手脉象/LeftHandLayout/LeftLabelColumn" unique_id=489007859]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25
@@ -157,6 +163,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LeftGuanLabel" type="Label" parent="LayerTabs/左手脉象/LeftHandLayout/LeftLabelColumn" unique_id=338384917]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25
@@ -165,6 +172,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LeftCunLabel" type="Label" parent="LayerTabs/左手脉象/LeftHandLayout/LeftLabelColumn" unique_id=963203170]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 25

@@ -528,31 +528,31 @@ func _set_selected_role(role_name: String) -> void:
 
 
 func _refresh_role_highlight() -> void:
-	var normal_color := Color(0.35, 0.35, 0.35, 1.0)
+	var normal_color := Color(0.88, 0.88, 0.88, 1.0)
 	var selected_color := Color(0.95, 0.85, 0.45, 1.0)
 
 	if jun_panel != null:
-		jun_panel.modulate = normal_color
+		jun_panel.self_modulate = normal_color
 	if chen_panel != null:
-		chen_panel.modulate = normal_color
+		chen_panel.self_modulate = normal_color
 	if zuo_panel != null:
-		zuo_panel.modulate = normal_color
+		zuo_panel.self_modulate = normal_color
 	if shi_panel != null:
-		shi_panel.modulate = normal_color
+		shi_panel.self_modulate = normal_color
 
 	match current_selected_role:
 		ROLE_JUN:
 			if jun_panel != null:
-				jun_panel.modulate = selected_color
+				jun_panel.self_modulate = selected_color
 		ROLE_CHEN:
 			if chen_panel != null:
-				chen_panel.modulate = selected_color
+				chen_panel.self_modulate = selected_color
 		ROLE_ZUO:
 			if zuo_panel != null:
-				zuo_panel.modulate = selected_color
+				zuo_panel.self_modulate = selected_color
 		ROLE_SHI:
 			if shi_panel != null:
-				shi_panel.modulate = selected_color
+				shi_panel.self_modulate = selected_color
 
 
 # =========================================================

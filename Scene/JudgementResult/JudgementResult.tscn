@@ -43,6 +43,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=910719555]
+theme_type_variation = &"LightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 36
@@ -62,6 +63,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Panel/VBoxContainer" unique_id=1432832652]
+theme_type_variation = &"LightRichText"
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 9.0
@@ -69,6 +71,7 @@ theme_override_font_sizes/normal_font_size = 22
 text = "UI_RESULT_CONTENT_PLACEHOLDER"
 
 [node name="Title2" type="Label" parent="Panel/VBoxContainer" unique_id=819392453]
+theme_type_variation = &"LightLabel"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 27

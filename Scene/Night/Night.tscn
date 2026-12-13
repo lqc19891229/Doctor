@@ -207,6 +207,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DayLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1119820502]
+theme_type_variation = &"OutlinedLightLabel"
 physics_interpolation_mode = 1
 layout_mode = 2
 size_flags_vertical = 1
@@ -215,6 +216,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_sax03")
 text = "UI_TOPBAR_DATE_PLACEHOLDER"
 
 [node name="TimeLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=874910477]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -224,6 +226,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_5x4ej")
 text = "UI_TOPBAR_TIME_PLACEHOLDER"
 
 [node name="ReputationPoint" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=358785046]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_stretch_ratio = 2.0
@@ -231,6 +234,7 @@ theme_override_font_sizes/font_size = 25
 text = "UI_TOPBAR_REPUTATION_PLACEHOLDER"
 
 [node name="MoneyPoint" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=383853109]
+theme_type_variation = &"OutlinedLightLabel"
 visible = false
 layout_mode = 2
 size_flags_horizontal = 2
@@ -244,6 +248,7 @@ size_flags_stretch_ratio = 4.0
 theme_override_constants/separation = 4
 
 [node name="DebtLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=601937881]
+theme_type_variation = &"OutlinedLightLabel"
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
@@ -259,6 +264,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="LiangLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=1353213824]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "UI_MONEY_LIANG_ZERO"
@@ -273,6 +279,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="WenLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=1262243003]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "UI_MONEY_WEN_ZERO"

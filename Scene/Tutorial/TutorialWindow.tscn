@@ -229,7 +229,7 @@ content_margin_left = 24.0
 content_margin_top = 12.0
 content_margin_right = 24.0
 content_margin_bottom = 12.0
-bg_color = Color(0.43, 0.37, 0.29, 0.75)
+bg_color = Color(0.34, 0.30, 0.25, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -393,7 +393,7 @@ autowrap_mode = 3
 
 [node name="KeyboardHint" type="Label" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox" unique_id=2004421132]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.36, 0.34, 0.29, 0.8)
+theme_override_colors/font_color = Color(0.30, 0.25, 0.19, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 17
 text = "UI_TUTORIAL_KEYBOARD_HINT"
@@ -410,7 +410,6 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.89, 0.83, 0.68, 1)
 theme_override_colors/font_hover_color = Color(1, 0.92, 0.72, 1)
-theme_override_colors/font_disabled_color = Color(0.45, 0.43, 0.38, 0.7)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleButton")

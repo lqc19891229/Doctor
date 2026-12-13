@@ -51,8 +51,6 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 tooltip_text = "UI_READ_BOOK_SEARCH_TOOLTIP"
-theme_override_colors/font_color = Color(0.22, 0.16, 0.11, 1)
-theme_override_colors/font_placeholder_color = Color(0.48, 0.39, 0.29, 1)
 theme_override_font_sizes/font_size = 23
 placeholder_text = "UI_READ_BOOK_SEARCH_PLACEHOLDER"
 clear_button_enabled = true
@@ -78,10 +76,6 @@ text = "UI_READ_BOOK_BOOK_LIST"
 [node name="BookList" type="ItemList" parent="MarginContainer/VBoxRoot/ContentRow/BookPanel/BookVBox" unique_id=1764411966]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.22, 0.16, 0.11, 1)
-theme_override_colors/font_hovered_color = Color(0.22, 0.16, 0.11, 1)
-theme_override_colors/font_hovered_selected_color = Color(0.22, 0.16, 0.11, 1)
-theme_override_colors/font_selected_color = Color(0.22, 0.16, 0.11, 1)
 theme_override_font_sizes/font_size = 25
 
 [node name="EntryPanel" type="PanelContainer" parent="MarginContainer/VBoxRoot/ContentRow" unique_id=1951439416]
@@ -100,10 +94,6 @@ text = "UI_READ_BOOK_ENTRY_LIST"
 [node name="EntryList" type="ItemList" parent="MarginContainer/VBoxRoot/ContentRow/EntryPanel/EntryVBox" unique_id=397650445]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.22, 0.16, 0.11, 1)
-theme_override_colors/font_hovered_color = Color(0.22, 0.16, 0.11, 1)
-theme_override_colors/font_hovered_selected_color = Color(0.22, 0.16, 0.11, 1)
-theme_override_colors/font_selected_color = Color(0.22, 0.16, 0.11, 1)
 theme_override_font_sizes/font_size = 25
 
 [node name="DetailPanel" type="PanelContainer" parent="MarginContainer/VBoxRoot/ContentRow" unique_id=508696297]
@@ -140,6 +130,7 @@ fixed_columns_per_page = 12
 layout_mode = 2
 
 [node name="InfoLabel" type="Label" parent="MarginContainer/VBoxRoot/BottomRow" unique_id=352818861]
+theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24

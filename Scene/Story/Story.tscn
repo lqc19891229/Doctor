@@ -175,6 +175,7 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="SpeakerLabel" type="Label" parent="DialogueBlock/DialoguePanel/MarginContainer/VBoxContainer" unique_id=438664020]
+theme_type_variation = &"LightLabel"
 custom_minimum_size = Vector2(240, 42)
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
@@ -183,6 +184,7 @@ text = "李时珍"
 vertical_alignment = 1
 
 [node name="DialogueLabel" type="RichTextLabel" parent="DialogueBlock/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1313367091]
+theme_type_variation = &"LightRichText"
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -220,6 +222,7 @@ theme_override_font_sizes/font_size = 28
 text = "UI_STORY_CLINICAL_LOG_BUTTON"
 
 [node name="ContinueLabel" type="Label" parent="DialogueBlock/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1823323477]
+theme_type_variation = &"LightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "UI_STORY_CONTINUE_HINT"
@@ -267,6 +270,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="SubtitleLabel" type="RichTextLabel" parent="SubtitleBlock/SubtitlePanel/MarginContainer/VBoxContainer" unique_id=226665660]
+theme_type_variation = &"LightRichText"
 custom_minimum_size = Vector2(0, 122)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -277,6 +281,7 @@ fit_content = true
 scroll_active = false
 
 [node name="ContinueLabel" type="Label" parent="SubtitleBlock/SubtitlePanel/MarginContainer/VBoxContainer" unique_id=784895611]
+theme_type_variation = &"LightLabel"
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "UI_STORY_SUBTITLE_CONTINUE_HINT"
