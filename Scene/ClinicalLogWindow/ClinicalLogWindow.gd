@@ -159,7 +159,25 @@ func _update_localized_ui() -> void:
 		_clear_herb_detail()
 
 
+# 书页底图的 13 栏对应 648 × 928。只调整本窗口的内边距，保留主题配色。
+func _restore_book_layout() -> void:
+	_set_local_padding($Panel, "panel", 0, 0)
+	_set_local_padding(tab_container, "panel", 0, 0)
+	for state in ["tab_selected", "tab_unselected", "tab_hovered", "tab_disabled"]:
+		_set_local_padding(tab_container, state, 10, 3)
+
+
+func _set_local_padding(control: Control, state: String, horizontal: int, vertical: int) -> void:
+	var style := control.get_theme_stylebox(state).duplicate() as StyleBox
+	style.content_margin_left = horizontal
+	style.content_margin_right = horizontal
+	style.content_margin_top = vertical
+	style.content_margin_bottom = vertical
+	control.add_theme_stylebox_override(state, style)
+
+
 func _ready() -> void:
+	_restore_book_layout()
 	# 初始化时放到固定位置
 	position = fixed_window_position
 
@@ -623,6 +641,12 @@ func _setup_page_controls(right_panel: Control, detail_scroll: ScrollContainer, 
 		next_button.name = next_name
 		next_button.text = tr("UI_LOG_NEXT_PAGE")
 		page_controls.add_child(next_button)
+
+	for control: Control in [prev_button, indicator, next_button]:
+		control.add_theme_font_size_override("font_size", 15)
+		if control is Button:
+			for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+				_set_local_padding(control, state, 4, 4)
 
 	prev_button.mouse_filter = Control.MOUSE_FILTER_STOP
 	next_button.mouse_filter = Control.MOUSE_FILTER_STOP
