@@ -33,6 +33,7 @@ BookDB="*uid://ckaw5q24k0cfb"
 HerbDB="*uid://botxi4gauhtuh"
 Unlock="*uid://c66vpcevgornl"
 SteamAchievements="*res://System/Steam/SteamAchievements.gd"
+LanguageManager="*res://System/Localization/LanguageManager.gd"
 Records="*res://System/Records/RecordsManager.gd"
 GameTime="*uid://dg7u7ov4nidsb"
 SaveManager="*uid://bneb5ndife64f"
@@ -92,6 +93,7 @@ pulse_left_cun={
 
 [internationalization]
 
+locale/fallback="en"
 locale/translations=PackedStringArray("res://Localization/translations.zh_CN.translation", "res://Localization/translations.zh_TW.translation", "res://Localization/translations.en.translation", "res://Localization/translations.ja.translation", "res://Localization/translations.ko.translation")
 
 [rendering]

@@ -94,6 +94,15 @@ func _process(delta: float) -> void:
 # Public achievement API
 # -------------------------------------------------------------------
 
+# Read only after the existing Steam initialization has succeeded.
+func get_game_language() -> String:
+	if not _initialized or _steam == null:
+		return ""
+	if not _steam.has_method("getCurrentGameLanguage"):
+		return ""
+	return str(_steam.call("getCurrentGameLanguage")).strip_edges()
+
+
 func unlock_first_patient_cured() -> void:
 	unlock(ACHIEVEMENT_FIRST_PATIENT)
 
