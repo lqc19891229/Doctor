@@ -466,6 +466,7 @@ func _setup_manual_overwrite_dialog() -> void:
 	manual_overwrite_dialog.title = tr("UI_OVERWRITE_MANUAL")
 	manual_overwrite_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(manual_overwrite_dialog)
+	manual_overwrite_dialog.get_label().add_theme_color_override("font_color", Color("#FFF1D6"))
 
 	if manual_overwrite_dialog.get_ok_button() != null:
 		manual_overwrite_dialog.get_ok_button().text = tr("UI_CONFIRM_OVERWRITE")
