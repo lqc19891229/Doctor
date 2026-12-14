@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djuj1cmh2jwx3"
-path="res://.godot/imported/Prescription.png-47a8736c4acfbdc96a45ea052c33383b.ctex"
+uid="uid://dpgffowjjmatx"
+path="res://.godot/imported/Prescription.png.png-674dd13811149c5f46b47ae48ac1dea6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tutorial/Prescription.png"
-dest_files=["res://.godot/imported/Prescription.png-47a8736c4acfbdc96a45ea052c33383b.ctex"]
+source_file="res://Assets/Tutorial/Prescription.png.png"
+dest_files=["res://.godot/imported/Prescription.png.png-674dd13811149c5f46b47ae48ac1dea6.ctex"]
 
 [params]
 
