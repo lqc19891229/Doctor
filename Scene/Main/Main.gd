@@ -131,11 +131,14 @@ var morning_fade_layer: CanvasLayer = null
 var morning_fade_rect: ColorRect = null
 var morning_fade_tween: Tween = null
 var clinic_to_night_transition_active: bool = false
+var _auto_save_warning: Label = null
 
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		if is_instance_valid(_auto_save_warning):
+			_auto_save_warning.text = "%s: %s" % [tr("UI_AUTO_SAVE"), tr("UI_SAVE_FAILED")]
 		_refresh_overwrite_confirm_language()
 		_refresh_pause_confirm_language()
 
@@ -155,6 +158,7 @@ func _refresh_overwrite_confirm_language() -> void:
 
 
 func _ready() -> void:
+	_setup_auto_save_warning()
 	# 将旧存档里的解锁记录合并进独立的全局典籍，不加载或覆盖当前局状态。
 	var global_archive = GLOBAL_READBOOK_ARCHIVE_SCRIPT.new()
 	global_archive.merge_progress_list(SaveManager.get_all_saved_progress_data())
@@ -185,6 +189,40 @@ func _ready() -> void:
 # =========================================================
 # 连接菜单按钮
 # =========================================================
+func _setup_auto_save_warning() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	_auto_save_warning = Label.new()
+	_auto_save_warning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_auto_save_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_auto_save_warning.add_theme_color_override("font_color", Color(1.0, 0.75, 0.55))
+	_auto_save_warning.add_theme_color_override("font_outline_color", Color.BLACK)
+	_auto_save_warning.add_theme_constant_override("outline_size", 8)
+	layer.add_child(_auto_save_warning)
+	_auto_save_warning.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_auto_save_warning.offset_top = 12.0
+	_auto_save_warning.hide()
+	SaveManager.auto_save_result.connect(_on_auto_save_result)
+
+
+func _on_auto_save_result(success: bool) -> void:
+	if is_instance_valid(_auto_save_warning):
+		_auto_save_warning.text = "%s: %s" % [tr("UI_AUTO_SAVE"), tr("UI_SAVE_FAILED")]
+		_auto_save_warning.visible = not success
+
+
+func _show_save_failure_dialog() -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = tr("UI_SAVE_FAILED")
+	dialog.dialog_text = tr("UI_SAVE_FAILED")
+	dialog.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(dialog)
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered()
+
+
 func _connect_menu_buttons() -> void:
 	if not new_game_button.pressed.is_connected(_on_new_game_button_pressed):
 		new_game_button.pressed.connect(_on_new_game_button_pressed)
@@ -601,7 +639,7 @@ func _refresh_save_slot_popup() -> void:
 			button.text = "%s\n%s" % [slot_label, tr("UI_EMPTY_SAVE")]
 
 		if save_slot_popup_mode == "load":
-			button.disabled = not exists
+			button.disabled = not bool(meta.get("readable", exists))
 		else:
 			# 新游戏模式下 2～5 号手动档无论是否已有记录都可以选择。
 			button.disabled = false
@@ -659,27 +697,7 @@ func _start_new_game_in_slot(slot_index: int, difficulty: int) -> void:
 		push_warning("新游戏失败：没有有效的游戏难度。")
 		return
 
-	# 1 号自动档只属于当前正在进行的一局游戏。
-	# 开始新游戏时先清除上一局的自动档，避免第一次自动保存前误读旧进度。
-	if SaveManager.has_save(SaveManager.AUTO_SAVE_SLOT):
-		if not SaveManager.delete_save(SaveManager.AUTO_SAVE_SLOT):
-			push_warning("新游戏失败：无法清除旧自动存档。")
-			save_slot_popup_mode = "new_game"
-			_refresh_save_slot_popup()
-			save_slot_popup.visible = true
-			return
-
-	# 只覆盖玩家这次选择的手动档，其他 2～5 号手动档全部保留。
-	if SaveManager.has_save(slot_index):
-		if not SaveManager.delete_save(slot_index):
-			push_warning(
-				"新游戏失败：无法覆盖%s。"
-				% SaveManager.get_slot_display_label(slot_index)
-			)
-			save_slot_popup_mode = "new_game"
-			_refresh_save_slot_popup()
-			save_slot_popup.visible = true
-			return
+	# 不预先删除任何存档；初始快照成功落盘后才进入游戏。
 
 	GameTime.start_new_game()
 	Unlock.reset_progress(difficulty)
@@ -696,6 +714,17 @@ func _start_new_game_in_slot(slot_index: int, difficulty: int) -> void:
 
 	# 第 1 天白天没有“上一夜”，把新游戏初始状态作为第 1 天日初检查点。
 	SaveManager.capture_day_start_checkpoint()
+
+	# 首先持久化选中的手动槽，旧档保留为备份。
+	if not SaveManager.save_manual_game(slot_index):
+		SaveManager.clear_active_game_slot()
+		SaveManager.clear_day_start_checkpoint()
+		_open_new_game_slot_popup()
+		_show_save_failure_dialog()
+		return
+
+	# 不先删除旧自动档；如果替换失败，新的手动档仍可读取。
+	SaveManager.save_game(SaveManager.AUTO_SAVE_SLOT)
 
 	pending_new_game_difficulty = -1
 	pending_new_game_slot_index = -1
