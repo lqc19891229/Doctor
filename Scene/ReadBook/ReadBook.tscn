@@ -123,16 +123,16 @@ bbcode_enabled = true
 script = ExtResource("4_rstq2")
 right_padding_chars = 3
 top_padding_lines = 1
-fixed_rows_per_column = 23
+fixed_rows_per_column = 22
 fixed_columns_per_page = 12
 
 [node name="BottomRow" type="HBoxContainer" parent="MarginContainer/VBoxRoot" unique_id=152842520]
 layout_mode = 2
 
 [node name="InfoLabel" type="Label" parent="MarginContainer/VBoxRoot/BottomRow" unique_id=352818861]
-theme_type_variation = &"OutlinedLightLabel"
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"OutlinedLightLabel"
 theme_override_font_sizes/font_size = 24
 text = "UI_READ_BOOK_CHOOSE_BOOK_TONIGHT"
 
