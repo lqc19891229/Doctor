@@ -818,3 +818,6 @@ func load_save_data(data: Dictionary) -> void:
 		has_played_clinic_intro = bool(data["has_played_clinic_intro"])
 	else:
 		has_played_clinic_intro = false
+
+	# Old saves can recover achievements without replaying completed stories.
+	SteamAchievements.sync_story_achievements(played_story_ids)

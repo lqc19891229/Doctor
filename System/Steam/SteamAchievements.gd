@@ -9,6 +9,9 @@ const ACHIEVEMENT_ALL_BOOK_ENTRIES := "READ_ALL_BOOK_ENTRIES"
 const STAT_TOTAL_PATIENTS_CURED := "TOTAL_PATIENTS_CURED"
 const PATIENT_ACHIEVEMENT_TARGET := 100
 const RETRY_SECONDS := 5.0
+const STORY_RULES = preload("res://System/Steam/StoryAchievementRules.gd")
+const SAFE_STORE = preload("res://System/Save/SafeJsonStore.gd")
+const STORY_JOURNAL_PATH := "user://story_achievement_progress.json"
 
 var _steam: Object = null
 var _initialized := false
@@ -19,6 +22,10 @@ var _pending_patient_count_floor := 0
 var _has_pending_patient_stat := false
 var _needs_store := false
 var _retry_in_seconds := 0.0
+# Same local profile as the existing save slots. Keep milestone evidence
+# (not Steam API names) so API-name corrections and offline play survive restart.
+var _completed_story_achievements: Dictionary = {}
+var _story_journal_dirty := false
 
 
 func _init() -> void:
@@ -30,6 +37,7 @@ func _init() -> void:
 func _ready() -> void:
 	# Keep Steam callbacks running even while the game is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_load_story_achievement_progress()
 
 	if not Engine.has_singleton("Steam"):
 		print("Steam achievements disabled: GodotSteam extension not installed.")
@@ -101,6 +109,63 @@ func get_game_language() -> String:
 	if not _steam.has_method("getCurrentGameLanguage"):
 		return ""
 	return str(_steam.call("getCurrentGameLanguage")).strip_edges()
+
+
+# Called only after dialogue playback completes; the ending uses its explicit
+# endgame signal, never the game-over signal or an ordinary scene transition.
+func record_story_completion(story_id: String, is_endgame: bool = false) -> void:
+	if STORY_RULES.from_completion(story_id, is_endgame).is_empty():
+		return
+	var ids: Array[String] = [story_id.strip_edges()]
+	_remember_story_achievements(ids)
+
+
+# Called after loading a valid save; historical completed stories count too.
+func sync_story_achievements(played_stories: Dictionary) -> void:
+	_remember_story_achievements(STORY_RULES.from_played_stories(played_stories))
+
+
+func _load_story_achievement_progress() -> void:
+	if not SAFE_STORE.recover(STORY_JOURNAL_PATH, SAFE_STORE.STORY_ACHIEVEMENTS):
+		push_warning("Story achievement journal could not be safely recovered.")
+		return
+	var data := SAFE_STORE.read_valid(STORY_JOURNAL_PATH, SAFE_STORE.STORY_ACHIEVEMENTS)
+	var completed: Dictionary = data.get("completed_story_ids", {})
+	for story_id in STORY_RULES.from_played_stories(completed):
+		_completed_story_achievements[story_id] = true
+		_pending_achievements[STORY_RULES.get_api_name(story_id)] = true
+
+
+func _remember_story_achievements(story_ids: Array[String]) -> void:
+	for story_id in story_ids:
+		var api_name := STORY_RULES.get_api_name(story_id)
+		if api_name.is_empty():
+			continue
+		if not _completed_story_achievements.has(story_id):
+			_completed_story_achievements[story_id] = true
+			_story_journal_dirty = true
+		_pending_achievements[api_name] = true
+	if _story_journal_dirty:
+		_save_story_achievement_progress()
+	if not story_ids.is_empty():
+		_flush_pending()
+
+
+func _save_story_achievement_progress() -> void:
+	var result := SAFE_STORE.write(STORY_JOURNAL_PATH, {
+		"version": 1,
+		"completed_story_ids": _completed_story_achievements,
+	}, SAFE_STORE.STORY_ACHIEVEMENTS)
+	_story_journal_dirty = not bool(result.get("ok", false))
+	if _story_journal_dirty:
+		push_warning("Story achievement journal save failed: " + str(result.get("error", "")))
+
+
+func _exit_tree() -> void:
+	if _story_journal_dirty:
+		_save_story_achievement_progress()
+	# Submit anything still pending without reinitializing Steam.
+	_flush_pending()
 
 
 func unlock_first_patient_cured() -> void:
