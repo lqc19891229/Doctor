@@ -1672,6 +1672,11 @@ func _on_story_playback_completed(completed_story: StoryData) -> void:
 	if completed_story == null:
 		return
 
+	# Dialogue completion (including the normal skip action) is the authoritative
+	# event for these six milestones, not merely starting or cancelling a story.
+	if not completed_story.should_game_over() and not completed_story.should_end_game():
+		SteamAchievements.record_story_completion(completed_story.story_id)
+
 	if StoryManager == null or not StoryManager.has_method("apply_story_value_changes"):
 		push_warning("StoryManager 缺少 apply_story_value_changes()，无法结算剧情数值动作。")
 		return
@@ -1785,6 +1790,9 @@ func _on_story_game_over_requested() -> void:
 
 func _on_story_endgame_requested() -> void:
 	# 最终通关剧情已经完整播放；与 gameover 一样不覆盖玩家最后一个存档点。
+	# Persist the terminal milestone separately because this route does not save.
+	if StoryManager.current_story != null and StoryManager.current_story.should_end_game():
+		SteamAchievements.record_story_completion(StoryManager.current_story.story_id, true)
 	StoryManager.mark_current_story_played()
 	StoryManager.clear_story()
 	pending_story_return_target = ""

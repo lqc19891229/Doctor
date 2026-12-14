@@ -4,6 +4,7 @@ extends RefCounted
 
 const GAME := "game"
 const ARCHIVE := "archive"
+const STORY_ACHIEVEMENTS := "story_achievements"
 
 
 static func _positive_integer(value: Variant) -> bool:
@@ -18,6 +19,8 @@ static func is_valid(data: Variant, kind: String = GAME) -> bool:
 	if data.has("version"):
 		if not _positive_integer(data["version"]) or int(data["version"]) != 1:
 			return false
+	if kind == STORY_ACHIEVEMENTS:
+		return data.get("version", 0) == 1 and typeof(data.get("completed_story_ids")) == TYPE_DICTIONARY
 	if kind == ARCHIVE:
 		return (
 			typeof(data.get("unlocked_entry_ids")) == TYPE_DICTIONARY
