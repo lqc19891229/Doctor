@@ -293,7 +293,7 @@ func _refresh_load_game_buttons() -> void:
 			var display_name := _localized_save_name(meta)
 			var save_time := String(meta.get("save_time", ""))
 			button.text = "%s\n%s\n%s" % [slot_label, display_name, save_time]
-			button.disabled = false
+			button.disabled = not bool(meta.get("readable", exists))
 		else:
 			button.text = "%s\n%s" % [slot_label, tr("UI_EMPTY_SAVE")]
 			button.disabled = true

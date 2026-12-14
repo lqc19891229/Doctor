@@ -40,6 +40,9 @@ const LEGACY_SAVE_PATH: String = "user://save_game.json"
 
 # 后台存档工作器：只处理纯数据序列化和文件 I/O。
 const SaveWorkerScript = preload("res://System/Save/SaveWorker.gd")
+const SAFE_STORE = preload("res://System/Save/SafeJsonStore.gd")
+
+signal auto_save_result(success: bool)
 const GLOBAL_READBOOK_ARCHIVE_SCRIPT = preload(
 	"res://System/Book/Book/GlobalReadBookArchive.gd"
 )
@@ -158,22 +161,27 @@ func _get_legacy_save_paths(slot_index: int) -> Array[String]:
 func _resolve_existing_save_path(slot_index: int) -> String:
 	if not is_valid_slot(slot_index):
 		return ""
-
-	var save_path := get_save_path(slot_index)
-	if not save_path.is_empty():
-		if not _recover_interrupted_save(save_path):
-			push_warning("检查存档失败：无法恢复上次中断的存档事务：" + save_path)
-			return ""
-
-		if FileAccess.file_exists(save_path):
-			return save_path
-
-	for legacy_path in _get_legacy_save_paths(slot_index):
-		if FileAccess.file_exists(legacy_path):
-			return legacy_path
-
+	var paths: Array[String] = [get_save_path(slot_index)]
+	paths.append_array(_get_legacy_save_paths(slot_index))
+	for path in paths:
+		if not SAFE_STORE.has_files(path):
+			continue
+		if SAFE_STORE.recover(path) and not SAFE_STORE.read_valid(path).is_empty():
+			return path
+		# Do not silently fall back to an unrelated older legacy slot.
+		return ""
 	return ""
 
+
+func _slot_has_files(slot_index: int) -> bool:
+	if not is_valid_slot(slot_index):
+		return false
+	if SAFE_STORE.has_files(get_save_path(slot_index)):
+		return true
+	for path in _get_legacy_save_paths(slot_index):
+		if SAFE_STORE.has_files(path):
+			return true
+	return false
 
 # =========================================================
 # 查询存档
@@ -185,14 +193,14 @@ func has_save(slot_index: int = -1) -> bool:
 	if slot_index <= 0:
 		slot_index = AUTO_SAVE_SLOT
 
-	return not _resolve_existing_save_path(slot_index).is_empty()
+	return _slot_has_files(slot_index)
 
 
 func has_any_save() -> bool:
 	flush_async_saves()
 
 	for slot_index in range(1, SAVE_SLOT_COUNT + 1):
-		if not _resolve_existing_save_path(slot_index).is_empty():
+		if _slot_has_files(slot_index):
 			return true
 
 	return false
@@ -211,24 +219,13 @@ func get_all_saved_progress_data() -> Array[Dictionary]:
 
 
 func _read_saved_progress_for_slot(slot_index: int) -> Dictionary:
-	var save_path := _resolve_existing_save_path(slot_index)
-	if save_path.is_empty():
+	var path := _resolve_existing_save_path(slot_index)
+	if path.is_empty():
 		return {}
-
-	var file := FileAccess.open(save_path, FileAccess.READ)
-	if file == null:
+	var data := SAFE_STORE.read_valid(path)
+	if typeof(data.get("progress")) != TYPE_DICTIONARY:
 		return {}
-	var json := JSON.new()
-	var parse_error := json.parse(file.get_as_text())
-	file.close()
-	if parse_error != OK or typeof(json.data) != TYPE_DICTIONARY:
-		return {}
-
-	var save_data: Dictionary = json.data
-	if typeof(save_data.get("progress", null)) != TYPE_DICTIONARY:
-		return {}
-	return save_data["progress"].duplicate(true)
-
+	return data["progress"].duplicate(true)
 
 # =========================================================
 # 快照
@@ -423,6 +420,7 @@ func save_manual_game(slot_index: int) -> bool:
 		push_warning("手动保存失败：%d 号槽不是手动存档槽。" % slot_index)
 		return false
 
+	flush_async_saves()
 	var save_data: Dictionary
 
 	if GameTime.is_day():
@@ -640,6 +638,9 @@ func _handle_async_save_result(result: Dictionary, was_async: bool) -> void:
 	var phase := String(result.get("phase", ""))
 	var context := String(result.get("context", ""))
 
+	if slot_index == AUTO_SAVE_SLOT:
+		auto_save_result.emit(bool(result.get("ok", false)))
+
 	if bool(result.get("ok", false)):
 		# 成功落盘后将这份存档的解锁并入全局典籍；不会反向写入本局进度。
 		var progress := _read_saved_progress_for_slot(slot_index)
@@ -663,106 +664,7 @@ func _handle_async_save_result(result: Dictionary, was_async: bool) -> void:
 	push_error("%s存档失败（槽位 %d）：%s" % [context_prefix, slot_index, error_text])
 
 
-func _commit_temp_save(save_path: String, temp_path: String) -> bool:
-	var backup_path: String = save_path + SAVE_BACKUP_SUFFIX
-	var save_absolute: String = ProjectSettings.globalize_path(save_path)
-	var temp_absolute: String = ProjectSettings.globalize_path(temp_path)
-	var backup_absolute: String = ProjectSettings.globalize_path(backup_path)
-	var had_previous_save: bool = FileAccess.file_exists(save_path)
-
-	# 先把旧档移动成备份，让临时文件移动时的目标路径保持不存在。
-	if had_previous_save:
-		var backup_error: Error = DirAccess.rename_absolute(save_absolute, backup_absolute)
-		if backup_error != OK:
-			_remove_file_if_exists(temp_path)
-			print("存档失败：无法备份旧存档：", save_path, "，错误码：", backup_error)
-			return false
-
-	var replace_error: Error = DirAccess.rename_absolute(temp_absolute, save_absolute)
-	if replace_error != OK:
-		# 正式替换失败时，优先把旧档恢复回原路径。
-		if had_previous_save and FileAccess.file_exists(backup_path):
-			var restore_error: Error = DirAccess.rename_absolute(backup_absolute, save_absolute)
-			if restore_error != OK:
-				push_error("存档替换和旧档恢复都失败。旧档仍保留在：%s，恢复错误码：%d" % [
-					backup_path,
-					restore_error
-				])
-
-		_remove_file_if_exists(temp_path)
-		print("存档失败：无法替换正式存档：", save_path, "，错误码：", replace_error)
-		return false
-
-	# 新存档已经就位，旧备份可以清理。清理失败不影响本次存档有效性，
-	# 下次访问该槽位时会再次清理。
-	if had_previous_save and not _remove_file_if_exists(backup_path):
-		push_warning("新存档已写入，但旧备份暂时无法删除：" + backup_path)
-
-	return true
-
-
-func _recover_interrupted_save(save_path: String) -> bool:
-	var temp_path: String = save_path + SAVE_TEMP_SUFFIX
-	var backup_path: String = save_path + SAVE_BACKUP_SUFFIX
-
-	# 正式存档存在时，以正式存档为准，清理上次事务遗留文件。
-	if FileAccess.file_exists(save_path):
-		var temp_removed: bool = _remove_file_if_exists(temp_path)
-		var backup_removed: bool = _remove_file_if_exists(backup_path)
-		return temp_removed and backup_removed
-
-	# 正式存档不存在但备份存在，说明上次可能中断在“旧档改名”之后。
-	# 此时优先恢复旧档，不冒险使用尚未确认完整的临时文件。
-	if FileAccess.file_exists(backup_path):
-		var restore_error: Error = DirAccess.rename_absolute(
-			ProjectSettings.globalize_path(backup_path),
-			ProjectSettings.globalize_path(save_path)
-		)
-		if restore_error != OK:
-			push_error("无法恢复中断事务留下的旧存档：%s，错误码：%d" % [
-				backup_path,
-				restore_error
-			])
-			return false
-
-		_remove_file_if_exists(temp_path)
-		return true
-
-	# 第一次保存时如果在临时文件写完后中断，验证 JSON 完整性后再接管为正式存档。
-	if FileAccess.file_exists(temp_path):
-		if _is_valid_save_file(temp_path):
-			var promote_error: Error = DirAccess.rename_absolute(
-				ProjectSettings.globalize_path(temp_path),
-				ProjectSettings.globalize_path(save_path)
-			)
-			if promote_error == OK:
-				return true
-
-			push_error("无法恢复中断事务留下的临时存档：%s，错误码：%d" % [
-				temp_path,
-				promote_error
-			])
-			return false
-
-		return _remove_file_if_exists(temp_path)
-
-	return true
-
-
-func _is_valid_save_file(save_path: String) -> bool:
-	var file: FileAccess = FileAccess.open(save_path, FileAccess.READ)
-	if file == null:
-		return false
-
-	var json_text: String = file.get_as_text()
-	file.close()
-
-	var json: JSON = JSON.new()
-	if json.parse(json_text) != OK:
-		return false
-
-	return typeof(json.data) == TYPE_DICTIONARY
-
+# Disk validation and recovery are shared with SaveWorker and the archive.
 
 func _remove_file_if_exists(path: String) -> bool:
 	if not FileAccess.file_exists(path):
@@ -806,8 +708,8 @@ func load_game(slot_index: int = -1) -> bool:
 		return false
 
 	var save_data = json.data
-	if typeof(save_data) != TYPE_DICTIONARY:
-		print("读档失败：存档数据格式错误")
+	if not SAFE_STORE.is_valid(save_data):
+		print("读档失败：存档数据格式错误或版本不支持")
 		return false
 
 	current_slot_index = slot_index
@@ -1002,11 +904,13 @@ func get_save_meta(slot_index: int) -> Dictionary:
 	var save_path := _resolve_existing_save_path(slot_index)
 
 	if save_path.is_empty():
+		var occupied := _slot_has_files(slot_index)
 		return {
 			"slot_index": slot_index,
-			"exists": false,
+			"exists": occupied,
+			"readable": false,
 			"slot_label": slot_label,
-			"display_name": "空存档"
+			"display_name": "UI_SAVE_FAILED" if occupied else "UI_EMPTY_SAVE"
 		}
 
 	var file: FileAccess = FileAccess.open(save_path, FileAccess.READ)
@@ -1032,12 +936,13 @@ func get_save_meta(slot_index: int) -> Dictionary:
 		}
 
 	var save_data = json.data
-	if typeof(save_data) != TYPE_DICTIONARY:
+	if not SAFE_STORE.is_valid(save_data):
 		return {
 			"slot_index": slot_index,
-			"exists": false,
+			"exists": true,
+			"readable": false,
 			"slot_label": slot_label,
-			"display_name": "损坏存档"
+			"display_name": "UI_SAVE_FAILED"
 		}
 
 	var meta: Dictionary = {}
@@ -1049,6 +954,7 @@ func get_save_meta(slot_index: int) -> Dictionary:
 	meta["slot_index"] = slot_index
 	meta["slot_label"] = slot_label
 	meta["exists"] = true
+	meta["readable"] = true
 	return meta
 
 

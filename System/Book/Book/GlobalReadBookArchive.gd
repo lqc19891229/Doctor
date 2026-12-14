@@ -6,6 +6,7 @@ const ARCHIVE_PATH: String = "user://global_readbook_archive.json"
 const TEMP_PATH: String = ARCHIVE_PATH + ".tmp"
 const BACKUP_PATH: String = ARCHIVE_PATH + ".bak"
 const ARCHIVE_VERSION: int = 1
+const SAFE_STORE = preload("res://System/Save/SafeJsonStore.gd")
 
 const INITIAL_BOOK_IDS: Array[String] = [
 	"shen_nong_ben_cao_jing",
@@ -33,7 +34,9 @@ func merge_progress_list(progress_list: Array) -> bool:
 		changed = _merge_progress(progress_variant) or changed
 
 	if changed:
-		_save_archive()
+		if not _save_archive():
+			reload()
+			return false
 	return changed
 
 
@@ -41,7 +44,9 @@ func merge_progress(progress: Dictionary) -> bool:
 	_ensure_loaded()
 	var changed := _merge_progress(progress)
 	if changed:
-		_save_archive()
+		if not _save_archive():
+			reload()
+			return false
 	return changed
 
 
@@ -64,7 +69,9 @@ func mark_entry_as_read(entry_id: String) -> bool:
 		return false
 
 	read_entry_ids[clean_id] = true
-	_save_archive()
+	if not _save_archive():
+		reload()
+		return false
 	return true
 
 
@@ -217,32 +224,14 @@ func _ensure_loaded() -> void:
 	unlocked_entry_ids.clear()
 	read_entry_ids.clear()
 
-	if _load_archive_file(ARCHIVE_PATH):
+	if not SAFE_STORE.recover(ARCHIVE_PATH, SAFE_STORE.ARCHIVE):
+		push_error("总图鉴无法安全恢复，保留原文件。")
 		return
-	if _load_archive_file(BACKUP_PATH):
-		push_warning("总图鉴主文件无法读取，已从备份恢复。")
-
-
-func _load_archive_file(path: String) -> bool:
-	if not FileAccess.file_exists(path):
-		return false
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return false
-
-	var json := JSON.new()
-	var parse_error := json.parse(file.get_as_text())
-	file.close()
-	if parse_error != OK or typeof(json.data) != TYPE_DICTIONARY:
-		return false
-
-	var data: Dictionary = json.data
-	unlocked_entry_ids = _bool_dictionary(data.get("unlocked_entry_ids", {}))
-	read_entry_ids = _bool_dictionary(data.get("read_entry_ids", {}))
-	# 防止不完整文件造成“已读但不可见”。
-	_merge_ids(unlocked_entry_ids, read_entry_ids)
-	return true
-
+	var data := SAFE_STORE.read_valid(ARCHIVE_PATH, SAFE_STORE.ARCHIVE)
+	if not data.is_empty():
+		unlocked_entry_ids = _bool_dictionary(data.get("unlocked_entry_ids", {}))
+		read_entry_ids = _bool_dictionary(data.get("read_entry_ids", {}))
+		_merge_ids(unlocked_entry_ids, read_entry_ids)
 
 func _bool_dictionary(source) -> Dictionary:
 	var result: Dictionary = {}
@@ -256,38 +245,20 @@ func _bool_dictionary(source) -> Dictionary:
 
 
 func _save_archive() -> bool:
-	var file := FileAccess.open(TEMP_PATH, FileAccess.WRITE)
-	if file == null:
-		push_error("无法写入总图鉴临时文件：%s" % TEMP_PATH)
+	# Merge latest on disk so separate archive instances cannot lose each
+	# other's unlocks. Never overwrite an unrecoverable archive.
+	if not SAFE_STORE.recover(ARCHIVE_PATH, SAFE_STORE.ARCHIVE):
 		return false
-
-	file.store_string(JSON.stringify({
+	var latest := SAFE_STORE.read_valid(ARCHIVE_PATH, SAFE_STORE.ARCHIVE)
+	_merge_ids(unlocked_entry_ids, _bool_dictionary(latest.get("unlocked_entry_ids", {})))
+	_merge_ids(read_entry_ids, _bool_dictionary(latest.get("read_entry_ids", {})))
+	_merge_ids(unlocked_entry_ids, read_entry_ids)
+	var result := SAFE_STORE.write(ARCHIVE_PATH, {
 		"version": ARCHIVE_VERSION,
 		"unlocked_entry_ids": unlocked_entry_ids,
 		"read_entry_ids": read_entry_ids,
-	}))
-	file.close()
-
-	var main_absolute := ProjectSettings.globalize_path(ARCHIVE_PATH)
-	var temp_absolute := ProjectSettings.globalize_path(TEMP_PATH)
-	var backup_absolute := ProjectSettings.globalize_path(BACKUP_PATH)
-	var had_previous_file := FileAccess.file_exists(ARCHIVE_PATH)
-
-	if FileAccess.file_exists(BACKUP_PATH):
-		DirAccess.remove_absolute(backup_absolute)
-	if had_previous_file:
-		var backup_error := DirAccess.rename_absolute(main_absolute, backup_absolute)
-		if backup_error != OK:
-			push_error("无法备份总图鉴文件，错误码：%d" % backup_error)
-			return false
-
-	var commit_error := DirAccess.rename_absolute(temp_absolute, main_absolute)
-	if commit_error != OK:
-		if had_previous_file and FileAccess.file_exists(BACKUP_PATH):
-			DirAccess.rename_absolute(backup_absolute, main_absolute)
-		push_error("无法提交总图鉴文件，错误码：%d" % commit_error)
+	}, SAFE_STORE.ARCHIVE)
+	if not bool(result.get("ok", false)):
+		push_error("总图鉴保存失败：" + str(result.get("error", "")))
 		return false
-
-	if FileAccess.file_exists(BACKUP_PATH):
-		DirAccess.remove_absolute(backup_absolute)
 	return true
