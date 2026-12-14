@@ -11,7 +11,10 @@ const PATIENT_ACHIEVEMENT_TARGET := 100
 const RETRY_SECONDS := 5.0
 const STORY_RULES = preload("res://System/Steam/StoryAchievementRules.gd")
 const SAFE_STORE = preload("res://System/Save/SafeJsonStore.gd")
+# Unowned legacy/offline evidence is kept separately, never silently assigned
+# to whichever Steam account happens to log in next.
 const STORY_JOURNAL_PATH := "user://story_achievement_progress.json"
+const STORE_CALLBACK_TIMEOUT := 30.0
 
 var _steam: Object = null
 var _initialized := false
@@ -22,8 +25,16 @@ var _pending_patient_count_floor := 0
 var _has_pending_patient_stat := false
 var _needs_store := false
 var _retry_in_seconds := 0.0
-# Same local profile as the existing save slots. Keep milestone evidence
-# (not Steam API names) so API-name corrections and offline play survive restart.
+var _journal_retry_in_seconds := 0.0
+var _store_in_flight := false
+var _store_wait_seconds := 0.0
+var _has_store_callback := false
+# Keep absolute stat target and achievements until Steam confirms the batch.
+var _staged_patient_target := 0
+var _staged_achievements: Dictionary = {}
+var _journal_path := STORY_JOURNAL_PATH
+# Keep milestone evidence, not API names. Known Steam users get separate files.
+# Unowned offline evidence remains available locally without automatic transfer.
 var _completed_story_achievements: Dictionary = {}
 var _story_journal_dirty := false
 
@@ -37,26 +48,39 @@ func _init() -> void:
 func _ready() -> void:
 	# Keep Steam callbacks running even while the game is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_load_story_achievement_progress()
-
 	if not Engine.has_singleton("Steam"):
+		_load_story_achievement_progress()
 		print("Steam achievements disabled: GodotSteam extension not installed.")
 		return
 
 	_steam = Engine.get_singleton("Steam")
 	if not _steam.has_method("steamInitEx"):
+		_load_story_achievement_progress()
 		push_warning("Steam achievements disabled: steamInitEx() unavailable.")
 		return
 
 	var init_result = _steam.call("steamInitEx")
 	if typeof(init_result) != TYPE_DICTIONARY:
+		_load_story_achievement_progress()
 		push_warning("Steam initialization returned an unexpected response.")
 		return
 
 	_initialized = int(init_result.get("status", -1)) == 0
 	if not _initialized:
+		_load_story_achievement_progress()
 		push_warning("Steam initialization failed: %s" % str(init_result.get("verbal", "unknown")))
 		return
+
+	if _steam.has_method("getSteamID"):
+		var steam_id := int(_steam.call("getSteamID"))
+		if steam_id > 0:
+			_journal_path = "user://story_achievement_progress_%d.json" % steam_id
+	_load_story_achievement_progress()
+	if _steam.has_signal("user_stats_stored"):
+		var connect_error: int = _steam.connect("user_stats_stored", _on_user_stats_stored)
+		_has_store_callback = connect_error == OK
+	if not _has_store_callback:
+		push_warning("Steam stats callback unavailable; using periodic submission retries.")
 
 	print("Steam initialized for App ID %d." % APP_ID)
 
@@ -76,6 +100,12 @@ func _on_steam_stats_ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# Retry failed local journal writes even with Steam unavailable.
+	if _story_journal_dirty:
+		_journal_retry_in_seconds -= delta
+		if _journal_retry_in_seconds <= 0.0:
+			_journal_retry_in_seconds = RETRY_SECONDS
+			_save_story_achievement_progress()
 	if not _initialized:
 		return
 
@@ -85,6 +115,14 @@ func _process(delta: float) -> void:
 	if not _stats_ready:
 		return
 
+	if _store_in_flight:
+		_store_wait_seconds += delta
+		if _store_wait_seconds < STORE_CALLBACK_TIMEOUT:
+			return
+		# Retain the same absolute targets on timeout; no duplicate increments.
+		_store_in_flight = false
+		_needs_store = true
+		push_warning("Steam stats confirmation timed out; retrying.")
 	if (
 		_pending_achievements.is_empty()
 		and not _has_pending_patient_stat
@@ -126,14 +164,16 @@ func sync_story_achievements(played_stories: Dictionary) -> void:
 
 
 func _load_story_achievement_progress() -> void:
-	if not SAFE_STORE.recover(STORY_JOURNAL_PATH, SAFE_STORE.STORY_ACHIEVEMENTS):
+	if not SAFE_STORE.recover(_journal_path, SAFE_STORE.STORY_ACHIEVEMENTS):
 		push_warning("Story achievement journal could not be safely recovered.")
 		return
-	var data := SAFE_STORE.read_valid(STORY_JOURNAL_PATH, SAFE_STORE.STORY_ACHIEVEMENTS)
+	var data := SAFE_STORE.read_valid(_journal_path, SAFE_STORE.STORY_ACHIEVEMENTS)
 	var completed: Dictionary = data.get("completed_story_ids", {})
 	for story_id in STORY_RULES.from_played_stories(completed):
 		_completed_story_achievements[story_id] = true
-		_pending_achievements[STORY_RULES.get_api_name(story_id)] = true
+		# Never submit unowned legacy/offline evidence automatically.
+		if _journal_path != STORY_JOURNAL_PATH:
+			_pending_achievements[STORY_RULES.get_api_name(story_id)] = true
 
 
 func _remember_story_achievements(story_ids: Array[String]) -> void:
@@ -152,7 +192,7 @@ func _remember_story_achievements(story_ids: Array[String]) -> void:
 
 
 func _save_story_achievement_progress() -> void:
-	var result := SAFE_STORE.write(STORY_JOURNAL_PATH, {
+	var result := SAFE_STORE.write(_journal_path, {
 		"version": 1,
 		"completed_story_ids": _completed_story_achievements,
 	}, SAFE_STORE.STORY_ACHIEVEMENTS)
@@ -216,10 +256,35 @@ func get_successful_patient_count() -> int:
 # -------------------------------------------------------------------
 
 func _flush_pending() -> void:
-	if not _initialized or not _stats_ready:
+	if not _initialized or not _stats_ready or _store_in_flight:
 		return
 
 	var should_store := false
+
+	# Reapply an unconfirmed absolute target after a rejected submission.
+	if _staged_patient_target > 0 and _steam.has_method("getStatInt") and _steam.has_method("setStatInt"):
+		var staged_current := int(_steam.call("getStatInt", STAT_TOTAL_PATIENTS_CURED))
+		if staged_current < _staged_patient_target:
+			if bool(_steam.call("setStatInt", STAT_TOTAL_PATIENTS_CURED, _staged_patient_target)):
+				should_store = true
+			else:
+				_needs_store = true
+				return
+
+	for raw_name in _staged_achievements.keys():
+		var staged_name := str(raw_name)
+		if _steam.has_method("setAchievement"):
+			if not bool(_steam.call("setAchievement", staged_name)):
+				_pending_achievements[staged_name] = true
+			else:
+				should_store = true
+
+	# Retry the previous batch before accepting new events into it when
+	# callbacks are supported. A delayed confirmation must not acknowledge
+	# an expanded batch that was not part of the original submission.
+	if _needs_store and _has_store_callback:
+		_submit_staged_stats()
+		return
 
 	if _has_pending_patient_stat:
 		if not _steam.has_method("getStatInt") or not _steam.has_method("setStatInt"):
@@ -260,6 +325,7 @@ func _flush_pending() -> void:
 				_pending_achievements[ACHIEVEMENT_100_PATIENTS] = true
 
 			if desired_count > current_count and stat_set:
+				_staged_patient_target = maxi(_staged_patient_target, desired_count)
 				_pending_patient_increments = 0
 				_pending_patient_count_floor = 0
 				_has_pending_patient_stat = false
@@ -280,15 +346,40 @@ func _flush_pending() -> void:
 
 		if bool(_steam.call("setAchievement", api_name)):
 			_pending_achievements.erase(api_name)
+			_staged_achievements[api_name] = true
 			should_store = true
 			print("Steam achievement queued: ", api_name)
 
 	if should_store:
 		_needs_store = true
 
-	if _needs_store and _steam.has_method("storeStats"):
+	if _needs_store:
+		_submit_staged_stats()
+
+
+func _submit_staged_stats() -> void:
+	if _steam.has_method("storeStats"):
 		if bool(_steam.call("storeStats")):
-			_needs_store = false
-			print("Steam stats and achievements submitted.")
+			if _has_store_callback:
+				_store_in_flight = true
+				_store_wait_seconds = 0.0
+			# Without the callback keep staged targets for retry rather than
+			# claiming they were confirmed. Reapplying absolute values is safe.
+			print("Steam stats submission requested.")
 		else:
 			push_warning("Steam storeStats() failed; will retry.")
+
+
+func _on_user_stats_stored(game_id: int, result: int) -> void:
+	# CGameID contains the app ID in its low 24 bits.
+	if (game_id & 0xffffff) != APP_ID or not _store_in_flight:
+		return
+	_store_in_flight = false
+	if result == 1: # Steam EResult OK
+		_staged_patient_target = 0
+		_staged_achievements = {}
+		_needs_store = false
+		print("Steam stats and achievements confirmed.")
+	else:
+		_needs_store = true
+		push_warning("Steam stats submission rejected: %d; will retry." % result)
