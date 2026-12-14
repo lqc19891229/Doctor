@@ -25,6 +25,7 @@ var _pending_patient_count_floor := 0
 var _has_pending_patient_stat := false
 var _needs_store := false
 var _retry_in_seconds := 0.0
+var _journal_retry_in_seconds := 0.0
 var _store_in_flight := false
 var _store_wait_seconds := 0.0
 var _has_store_callback := false
@@ -101,9 +102,9 @@ func _on_steam_stats_ready() -> void:
 func _process(delta: float) -> void:
 	# Retry failed local journal writes even with Steam unavailable.
 	if _story_journal_dirty:
-		_retry_in_seconds -= delta
-		if _retry_in_seconds <= 0.0:
-			_retry_in_seconds = RETRY_SECONDS
+		_journal_retry_in_seconds -= delta
+		if _journal_retry_in_seconds <= 0.0:
+			_journal_retry_in_seconds = RETRY_SECONDS
 			_save_story_achievement_progress()
 	if not _initialized:
 		return
@@ -278,6 +279,13 @@ func _flush_pending() -> void:
 			else:
 				should_store = true
 
+	# Retry the previous batch before accepting new events into it when
+	# callbacks are supported. A delayed confirmation must not acknowledge
+	# an expanded batch that was not part of the original submission.
+	if _needs_store and _has_store_callback:
+		_submit_staged_stats()
+		return
+
 	if _has_pending_patient_stat:
 		if not _steam.has_method("getStatInt") or not _steam.has_method("setStatInt"):
 			push_warning("GodotSteam stat methods are unavailable; patient progress remains pending.")
@@ -345,7 +353,12 @@ func _flush_pending() -> void:
 	if should_store:
 		_needs_store = true
 
-	if _needs_store and _steam.has_method("storeStats"):
+	if _needs_store:
+		_submit_staged_stats()
+
+
+func _submit_staged_stats() -> void:
+	if _steam.has_method("storeStats"):
 		if bool(_steam.call("storeStats")):
 			if _has_store_callback:
 				_store_in_flight = true
