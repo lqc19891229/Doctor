@@ -9,7 +9,7 @@ const ARCHIVE := "archive"
 static func _positive_integer(value: Variant) -> bool:
 	if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
 		return false
-	return float(value) >= 1.0 and floor(float(value)) == float(value)
+	return is_finite(float(value)) and float(value) >= 1.0 and float(value) < 9223372036854775808.0 and floor(float(value)) == float(value)
 
 
 static func is_valid(data: Variant, kind: String = GAME) -> bool:
@@ -107,7 +107,11 @@ static func recover(path: String, kind: String = GAME) -> bool:
 	elif not read_valid(temp, kind).is_empty():
 		source = temp
 	else:
-		# Keep all damaged files for manual recovery.
+		# An interrupted first save can leave only an incomplete temp.
+		# Preserve it for diagnosis but allow the next fresh save.
+		if not FileAccess.file_exists(path) and not FileAccess.file_exists(backup):
+			return _quarantine(temp)
+		# Keep damaged committed saves for manual recovery.
 		return false
 	if not _quarantine(path):
 		return false

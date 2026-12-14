@@ -52,11 +52,28 @@ func _initialize() -> void:
 	raw_write(temp_only + ".tmp", JSON.stringify(snapshot(4)))
 	check(STORE.recover(temp_only), "Valid orphan temp recovered")
 	check(STORE.read_valid(temp_only).get("time", {}).get("current_day") == 4, "Recovered temp day")
+	var incomplete := dir.path_join("incomplete.json")
+	raw_write(incomplete + ".tmp", "{broken")
+	check(bool(STORE.write(incomplete, snapshot(5)).get("ok")), "Interrupted first save can be retried")
+	check(FileAccess.file_exists(incomplete + ".tmp.corrupt"), "Interrupted temp preserved")
+	var future := dir.path_join("future.json")
+	var future_data := snapshot(6)
+	future_data["version"] = 2
+	raw_write(future, JSON.stringify(future_data))
+	raw_write(future + ".bak", JSON.stringify(snapshot(1)))
+	check(not STORE.recover(future), "Newer save not downgraded to old backup")
+	check(not bool(STORE.write(future, snapshot(7)).get("ok")), "Newer save not overwritten")
+	check(FileAccess.get_file_as_string(future) == JSON.stringify(future_data), "Newer file unchanged")
 	var archive := dir.path_join("archive.json")
 	var entries := {"version": 1, "unlocked_entry_ids": {"a": true}, "read_entry_ids": {}}
 	check(bool(STORE.write(archive, entries, STORE.ARCHIVE).get("ok")), "Archive write")
 	check(not STORE.read_valid(archive, STORE.ARCHIVE).is_empty(), "Archive read")
 	check(not STORE.is_valid({}, STORE.ARCHIVE), "Invalid archive rejected")
+	var entries2 := {"version": 1, "unlocked_entry_ids": {"a": true, "b": true}, "read_entry_ids": {"a": true}}
+	check(bool(STORE.write(archive, entries2, STORE.ARCHIVE).get("ok")), "Archive second write")
+	raw_write(archive, "{}")
+	check(STORE.recover(archive, STORE.ARCHIVE), "Archive recovered from backup")
+	check(STORE.read_valid(archive, STORE.ARCHIVE).get("unlocked_entry_ids", {}).has("a"), "Archive unlock retained")
 	for name in DirAccess.get_files_at(dir):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(dir.path_join(name)))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(dir))

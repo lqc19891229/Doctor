@@ -910,7 +910,7 @@ func get_save_meta(slot_index: int) -> Dictionary:
 			"exists": occupied,
 			"readable": false,
 			"slot_label": slot_label,
-			"display_name": "UI_SAVE_FAILED" if occupied else "UI_EMPTY_SAVE"
+			"display_name": "UI_INVALID_SAVE" if occupied else "UI_EMPTY_SAVE"
 		}
 
 	var file: FileAccess = FileAccess.open(save_path, FileAccess.READ)
@@ -942,15 +942,16 @@ func get_save_meta(slot_index: int) -> Dictionary:
 			"exists": true,
 			"readable": false,
 			"slot_label": slot_label,
-			"display_name": "UI_SAVE_FAILED"
+			"display_name": "UI_INVALID_SAVE"
 		}
 
-	var meta: Dictionary = {}
+	var meta: Dictionary = _make_meta_from_save_data(slot_index, save_data)
+	# The actual validated game state is authoritative, not optional cached
+	# metadata (which may have been damaged or edited).
 	if save_data.has("meta") and typeof(save_data["meta"]) == TYPE_DICTIONARY:
-		meta = save_data["meta"].duplicate(true)
-	else:
-		meta = _make_meta_from_save_data(slot_index, save_data)
-
+		var saved_time: Variant = save_data["meta"].get("save_time", "")
+		if typeof(saved_time) == TYPE_STRING:
+			meta["save_time"] = saved_time
 	meta["slot_index"] = slot_index
 	meta["slot_label"] = slot_label
 	meta["exists"] = true
