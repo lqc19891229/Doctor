@@ -16,11 +16,11 @@ func check(condition: bool, description: String) -> void:
 func _initialize() -> void:
 	var expected := {
 		"004_04": "FAREWELL_TEACHER",
-		"005_02": "CURE_HEIR",
+		"005_02": "CURE_PRINCE_HEIR",
 		"027": "LANTERN_FESTIVAL",
-		"026_02": "CURE_WU_ZHILAN",
-		"021": "CASE_CLOSED",
-		"000_01": "COMPLETE_MEDICAL_BOOK",
+		"026_02": "WUZHILAN_PREGNANCY",
+		"021": "CASE_RESOLVED",
+		"000_01": "FINISH_BENCAO_GANGMU",
 		"000_05": "COMPLETE_GAME",
 	}
 	check(RULES.STORY_TO_ACHIEVEMENT.size() == 7, "Exactly seven new achievements")

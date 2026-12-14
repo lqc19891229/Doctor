@@ -1,16 +1,16 @@
 extends RefCounted
 ## Stable gameplay milestones -> Steamworks API names.
-## The seven proposed API names must match the published Steamworks schema.
+## API names verified against the owner's Steamworks achievement screenshots.
 ## Existing first-patient, 100-patient and book achievements are unchanged.
 
 const ENDGAME_STORY_ID := "000_05"
 const STORY_TO_ACHIEVEMENT := {
 	"004_04": "FAREWELL_TEACHER",
-	"005_02": "CURE_HEIR",
+	"005_02": "CURE_PRINCE_HEIR",
 	"027": "LANTERN_FESTIVAL",
-	"026_02": "CURE_WU_ZHILAN",
-	"021": "CASE_CLOSED",
-	"000_01": "COMPLETE_MEDICAL_BOOK",
+	"026_02": "WUZHILAN_PREGNANCY",
+	"021": "CASE_RESOLVED",
+	"000_01": "FINISH_BENCAO_GANGMU",
 	"000_05": "COMPLETE_GAME",
 }
 

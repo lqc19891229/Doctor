@@ -1,15 +1,15 @@
 # 剧情成就接入（App ID 5608660）
 
-设计来源：DataTables/成就.txt。以下七个 API Name 为代码采用的建议值，未能访问 Steamworks 后台核对。发布前请在后台确认完全一致（区分大小写）；如果后台已使用其他值，仅修改 StoryAchievementRules.gd 的映射，不要删除或重建已发布成就。
+设计来源：DataTables/成就.txt。以下七个 API Name 已与开发者提供的 Steamworks 后台截图逐项核对，完全一致（区分大小写）。保留已有后台成就，无需删除或重建。
 
 | 成就 | 剧情 ID | API Name |
 | --- | --- | --- |
 | 一个违背祖宗的决定 | 004_04 | FAREWELL_TEACHER |
-| 一战成名 | 005_02 | CURE_HEIR |
+| 一战成名 | 005_02 | CURE_PRINCE_HEIR |
 | 过年啦 | 027 | LANTERN_FESTIVAL |
-| 一个小生命 | 026_02 | CURE_WU_ZHILAN |
-| 风波平息 | 021 | CASE_CLOSED |
-| 为往圣继绝学 | 000_01 | COMPLETE_MEDICAL_BOOK |
+| 一个小生命 | 026_02 | WUZHILAN_PREGNANCY |
+| 风波平息 | 021 | CASE_RESOLVED |
+| 为往圣继绝学 | 000_01 | FINISH_BENCAO_GANGMU |
 | 为万世开太平 | 000_05 | COMPLETE_GAME |
 
 原有 FIRST_PATIENT_CURED、TREAT_100_PATIENTS、READ_ALL_BOOK_ENTRIES 及 TOTAL_PATIENTS_CURED 不变。
