@@ -527,7 +527,7 @@ func flush_async_saves() -> bool:
 		var active_result = _save_thread.wait_to_finish()
 		_save_thread = null
 		_active_save_worker = null
-		_active_async_request.clear()
+		_active_async_request = {}
 
 		if typeof(active_result) == TYPE_DICTIONARY:
 			var active_result_dict: Dictionary = active_result
@@ -585,7 +585,7 @@ func _start_async_save_request(request: Dictionary) -> bool:
 	push_warning("无法启动后台存档线程，回退为同步存档。错误码：%d" % start_error)
 	_save_thread = null
 	_active_save_worker = null
-	_active_async_request.clear()
+	_active_async_request = {}
 
 	var fallback_worker: RefCounted = SaveWorkerScript.new()
 	var fallback_result = fallback_worker.call("write_request", request)
@@ -613,7 +613,7 @@ func _poll_async_save() -> void:
 	var result = _save_thread.wait_to_finish()
 	_save_thread = null
 	_active_save_worker = null
-	_active_async_request.clear()
+	_active_async_request = {}
 
 	if typeof(result) == TYPE_DICTIONARY:
 		var result_dict: Dictionary = result

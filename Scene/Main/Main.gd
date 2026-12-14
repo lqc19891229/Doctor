@@ -162,6 +162,8 @@ func _ready() -> void:
 	# 将旧存档里的解锁记录合并进独立的全局典籍，不加载或覆盖当前局状态。
 	var global_archive = GLOBAL_READBOOK_ARCHIVE_SCRIPT.new()
 	global_archive.merge_progress_list(SaveManager.get_all_saved_progress_data())
+	if global_archive.has_read_all_entries():
+		SteamAchievements.unlock_read_all_book_entries()
 
 	# 创建跨天进入 Clinic 时使用的全屏渐亮遮罩。
 	_setup_morning_fade_overlay()

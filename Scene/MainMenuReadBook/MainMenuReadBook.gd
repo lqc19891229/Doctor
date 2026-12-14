@@ -82,6 +82,7 @@ func open_global_archive() -> void:
 	if global_archive == null:
 		global_archive = GLOBAL_ARCHIVE_SCRIPT.new()
 	global_archive.reload()
+	_check_archive_achievement()
 
 	if search_edit != null:
 		search_edit.set_block_signals(true)
@@ -517,18 +518,28 @@ func _show_entry_by_index(index: int) -> void:
 		_set_detail_text("")
 		return
 
-	var was_unread = not global_archive.is_entry_read(entry_id)
+	var was_unread: bool = not global_archive.is_entry_read(entry_id)
+	var saved_read := false
 	if was_unread:
-		global_archive.mark_entry_as_read(entry_id)
+		saved_read = global_archive.mark_entry_as_read(entry_id)
 
 	_set_detail_text(_build_entry_text(selected_entry))
 	if not was_unread:
 		return
+	if not saved_read:
+		_set_info_message("UI_SAVE_FAILED")
+		return
+	_check_archive_achievement()
 
 	_refresh_book_list()
 	_rebuild_book_list_for_search(selected_book.book_id if selected_book != null else "")
 	_refresh_entry_list_titles_keep_selection(entry_id)
 	_set_info_message("UI_READ_BOOK_ENTRY_READ")
+
+
+func _check_archive_achievement() -> void:
+	if global_archive != null and global_archive.has_read_all_entries():
+		SteamAchievements.unlock_read_all_book_entries()
 
 
 func _refresh_entry_list_titles_keep_selection(entry_id: String) -> void:
