@@ -201,18 +201,8 @@ func _load_settings() -> void:
 	var sfx_value := float(
 		config.get_value(SECTION_AUDIO, "sfx_volume", 80.0)
 	)
-	var saved_locale := str(
-		config.get_value(SECTION_LANGUAGE, "locale", LOCALE_ZH_CN)
-	)
-
-	if (
-		saved_locale != LOCALE_ZH_CN
-		and saved_locale != LOCALE_ZH_TW
-		and saved_locale != LOCALE_EN
-		and saved_locale != LOCALE_JA
-		and saved_locale != LOCALE_KO
-	):
-		saved_locale = LOCALE_ZH_CN
+	# 使用启动时统一确定的语言，不再用设置菜单覆盖语言。
+	var saved_locale := LanguageManager.get_current_locale()
 
 	var saved_display_mode := _get_saved_display_mode()
 
@@ -243,7 +233,6 @@ func _load_settings() -> void:
 		_:
 			language_option_button.select(0)
 
-	TranslationServer.set_locale(saved_locale)
 	_setup_display_mode_options(saved_display_mode)
 	_apply_bus_volume(
 		MASTER_BUS,
@@ -287,12 +276,6 @@ func _save_settings() -> void:
 		"ambient_volume",
 		ambient_volume_slider.value
 	)
-	config.set_value(
-		SECTION_LANGUAGE,
-		"locale",
-		_selected_locale()
-	)
-
 	var selected_display_mode := _selected_display_mode()
 	config.set_value(
 		SECTION_DISPLAY,
@@ -530,7 +513,10 @@ func _on_language_selected(_index: int) -> void:
 		return
 
 	var selected_display_mode := _selected_display_mode()
-	TranslationServer.set_locale(_selected_locale())
+	var selected_locale := _selected_locale()
+	LanguageManager.set_language(selected_locale)
+	# 只有玩家主动选中语言时才写入语言偏好。
+	config.set_value(SECTION_LANGUAGE, "locale", selected_locale)
 	_setup_display_mode_options(selected_display_mode)
 	_refresh_optional_audio_bus_state()
 	_save_settings()
