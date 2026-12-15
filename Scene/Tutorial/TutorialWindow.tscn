@@ -8,17 +8,61 @@
 [ext_resource type="Texture2D" uid="uid://dtgd1p440eue" path="res://Assets/Tutorial/readbook.png" id="4_b3wpr"]
 [ext_resource type="Texture2D" uid="uid://degd6jb87077a" path="res://Assets/Tutorial/readbook2.png" id="5_jp6bf"]
 [ext_resource type="Texture2D" uid="uid://cp8t1q72x0w1s" path="res://Assets/Tutorial/pulse1.png" id="5_spwkb"]
+[ext_resource type="Texture2D" uid="uid://ctmu0onleceok" path="res://Assets/Tutorial/EN/readbook.png" id="5_us5u2"]
 [ext_resource type="Texture2D" uid="uid://cxaemutj3tbfr" path="res://Assets/Tutorial/pulse2.png" id="6_64xyy"]
+[ext_resource type="Texture2D" uid="uid://k78thsuil4r0" path="res://Assets/Tutorial/JA/readbook.png" id="6_n2jgo"]
 [ext_resource type="Texture2D" uid="uid://mvd7hfk72dmy" path="res://Assets/Tutorial/readbook5.png" id="7_b3wpr"]
 [ext_resource type="Texture2D" uid="uid://dlqm7kf0g3cq3" path="res://Assets/Tutorial/pulse4.png" id="7_go6xm"]
+[ext_resource type="Texture2D" uid="uid://dgiu7gxbt5plf" path="res://Assets/Tutorial/KO/readbook.png" id="7_ncwk2"]
 [ext_resource type="Texture2D" uid="uid://c5j1r2f3ui82i" path="res://Assets/Tutorial/readbook4.png" id="7_nj7cn"]
+[ext_resource type="Texture2D" uid="uid://bbsxtjad52y52" path="res://Assets/Tutorial/TW/readbook.png" id="8_1bnwc"]
 [ext_resource type="Texture2D" uid="uid://ujwinw3k434u" path="res://Assets/Tutorial/pulse6.png" id="8_p66ju"]
 [ext_resource type="Texture2D" uid="uid://jawwya15dfyt" path="res://Assets/Tutorial/clinic.png" id="9_p66ju"]
 [ext_resource type="Texture2D" uid="uid://cwg8riqxhnlnh" path="res://Assets/Tutorial/pulse.png" id="10_3ilc3"]
+[ext_resource type="Texture2D" uid="uid://b5o1ug8faod76" path="res://Assets/Tutorial/EN/readbook2.png" id="10_it0qx"]
+[ext_resource type="Texture2D" uid="uid://dt7aoibt6a5w" path="res://Assets/Tutorial/JA/readbook2.png" id="11_fccg3"]
 [ext_resource type="Texture2D" uid="uid://b0bgr32lhi3fm" path="res://Assets/Tutorial/ClinicalLog.png" id="11_yosn8"]
-[ext_resource type="Texture2D" uid="uid://djuj1cmh2jwx3" path="res://Assets/Tutorial/Prescription.png" id="12_b3wpr"]
+[ext_resource type="Texture2D" uid="uid://ckhih0ucwubs3" path="res://Assets/Tutorial/Prescription.png" id="12_b3wpr"]
+[ext_resource type="Texture2D" uid="uid://ddlj0ul1aghyi" path="res://Assets/Tutorial/KO/readbook2.png" id="12_yns7e"]
+[ext_resource type="Texture2D" uid="uid://dbn0j2lsqkbvm" path="res://Assets/Tutorial/TW/readbook2.png" id="13_oacp2"]
+[ext_resource type="Texture2D" uid="uid://q5srhgkyitr0" path="res://Assets/Tutorial/EN/readbook3.png" id="15_o68cm"]
+[ext_resource type="Texture2D" uid="uid://c7khc7lyi7ueo" path="res://Assets/Tutorial/JA/readbook3.png" id="16_dsxq8"]
 [ext_resource type="Texture2D" uid="uid://co3wayeaf0mug" path="res://Assets/Tutorial/Prescription2.png" id="17_nj7cn"]
+[ext_resource type="Texture2D" uid="uid://bhnor3uj330fx" path="res://Assets/Tutorial/KO/readbook3.png" id="17_qtc5s"]
 [ext_resource type="Texture2D" uid="uid://chtqtbs03euay" path="res://Assets/Tutorial/Prescription3.png" id="18_57orn"]
+[ext_resource type="Texture2D" uid="uid://bidd1sn3bdd1w" path="res://Assets/Tutorial/TW/readbook3.png" id="18_oesog"]
+[ext_resource type="Texture2D" uid="uid://bh1r83iclp6a1" path="res://Assets/Tutorial/EN/readbook4.png" id="20_naunx"]
+[ext_resource type="Texture2D" uid="uid://ccnp6dbu1mxjb" path="res://Assets/Tutorial/JA/readbook4.png" id="21_040kk"]
+[ext_resource type="Texture2D" uid="uid://dhe2pyx81fdwc" path="res://Assets/Tutorial/KO/readbook4.png" id="22_7t4vc"]
+[ext_resource type="Texture2D" uid="uid://bty3g351cb8sw" path="res://Assets/Tutorial/TW/readbook4.png" id="23_m0wbe"]
+[ext_resource type="Texture2D" uid="uid://b8fne35b8ie6r" path="res://Assets/Tutorial/EN/readbook5.png" id="25_bmmxw"]
+[ext_resource type="Texture2D" uid="uid://c8a0tndxhrppf" path="res://Assets/Tutorial/JA/readbook5.png" id="26_thfgt"]
+[ext_resource type="Texture2D" uid="uid://clt0pf1is5qwe" path="res://Assets/Tutorial/KO/readbook5.png" id="27_ntc74"]
+[ext_resource type="Texture2D" uid="uid://dx5scvla5qd35" path="res://Assets/Tutorial/TW/readbook5.png" id="28_ohqjn"]
+[ext_resource type="Texture2D" uid="uid://r26fhc8nr5bu" path="res://Assets/Tutorial/EN/clinic.png" id="34_1aif1"]
+[ext_resource type="Texture2D" uid="uid://du2q7qo6ljie8" path="res://Assets/Tutorial/JA/clinic.png" id="35_3nt4p"]
+[ext_resource type="Texture2D" uid="uid://ggd38rwmfqmm" path="res://Assets/Tutorial/EN/pulse.png" id="35_4y14m"]
+[ext_resource type="Texture2D" uid="uid://s2borea3tvj4" path="res://Assets/Tutorial/KO/clinic.png" id="36_bjwmh"]
+[ext_resource type="Texture2D" uid="uid://icplbkwdrvdh" path="res://Assets/Tutorial/JA/pulse.png" id="36_brqn2"]
+[ext_resource type="Texture2D" uid="uid://b285b4kpci5g1" path="res://Assets/Tutorial/TW/clinic.png" id="37_klix2"]
+[ext_resource type="Texture2D" uid="uid://b1yf6x71s3l3o" path="res://Assets/Tutorial/KO/pulse.png" id="37_vct02"]
+[ext_resource type="Texture2D" uid="uid://b6w2uypnbj78k" path="res://Assets/Tutorial/TW/pulse.png" id="38_2lf4i"]
+[ext_resource type="Texture2D" uid="uid://dqrt17uvi3vqh" path="res://Assets/Tutorial/EN/ClinicalLog.png" id="40_1aif1"]
+[ext_resource type="Texture2D" uid="uid://byvj831flci45" path="res://Assets/Tutorial/JA/ClinicalLog.png" id="41_3nt4p"]
+[ext_resource type="Texture2D" uid="uid://brkpn4wvptaqr" path="res://Assets/Tutorial/KO/ClinicalLog.png" id="42_bjwmh"]
+[ext_resource type="Texture2D" uid="uid://c0riymk6rl357" path="res://Assets/Tutorial/TW/ClinicalLog.png" id="43_klix2"]
+[ext_resource type="Texture2D" uid="uid://c6jcjk7uur37p" path="res://Assets/Tutorial/EN/Prescription.png" id="45_jctog"]
+[ext_resource type="Texture2D" uid="uid://bkwbcu11obv33" path="res://Assets/Tutorial/JA/Prescription.png" id="46_dr7wh"]
+[ext_resource type="Texture2D" uid="uid://o6i4oxivwh15" path="res://Assets/Tutorial/KO/Prescription.png" id="47_qgxxb"]
+[ext_resource type="Texture2D" uid="uid://ctpwno3wgrn76" path="res://Assets/Tutorial/TW/Prescription.png" id="48_wkdp6"]
+[ext_resource type="Texture2D" uid="uid://c83qlm0e3hvxk" path="res://Assets/Tutorial/EN/Prescription2.png" id="50_i2aem"]
+[ext_resource type="Texture2D" uid="uid://chb6f774wt2ba" path="res://Assets/Tutorial/JA/Prescription2.png" id="51_4hxqh"]
+[ext_resource type="Texture2D" uid="uid://014cl4dky3u" path="res://Assets/Tutorial/KO/Prescription2.png" id="52_x777i"]
+[ext_resource type="Texture2D" uid="uid://bjgoo3a7m27ut" path="res://Assets/Tutorial/TW/Prescription2.png" id="53_mvaha"]
+[ext_resource type="Texture2D" uid="uid://du12s5pcjh47k" path="res://Assets/Tutorial/EN/Prescription3.png" id="55_ti7kw"]
+[ext_resource type="Texture2D" uid="uid://dhsjtu02ybmda" path="res://Assets/Tutorial/JA/Prescription3.png" id="56_psj02"]
+[ext_resource type="Texture2D" uid="uid://ddgb7o3w623p7" path="res://Assets/Tutorial/KO/Prescription3.png" id="57_weln6"]
+[ext_resource type="Texture2D" uid="uid://d1c4453vo7of3" path="res://Assets/Tutorial/TW/Prescription3.png" id="58_51imw"]
 
 [sub_resource type="Resource" id="TutorialSlide_1"]
 script = ExtResource("3_slide_data")
@@ -31,24 +75,40 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_NIGHT_02_TITLE"
 description = "UI_TUTORIAL_NIGHT_02_DESCRIPTION"
 image = ExtResource("4_b3wpr")
+image_zh_tw = ExtResource("8_1bnwc")
+image_en = ExtResource("5_us5u2")
+image_ja = ExtResource("6_n2jgo")
+image_ko = ExtResource("7_ncwk2")
 
 [sub_resource type="Resource" id="TutorialSlide_3"]
 script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_NIGHT_03_TITLE"
 description = "UI_TUTORIAL_NIGHT_03_DESCRIPTION"
 image = ExtResource("5_jp6bf")
+image_zh_tw = ExtResource("13_oacp2")
+image_en = ExtResource("10_it0qx")
+image_ja = ExtResource("11_fccg3")
+image_ko = ExtResource("12_yns7e")
 
 [sub_resource type="Resource" id="TutorialSlide_4"]
 script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_NIGHT_04_TITLE"
 description = "UI_TUTORIAL_NIGHT_04_DESCRIPTION"
 image = ExtResource("4_0xbrs")
+image_zh_tw = ExtResource("18_oesog")
+image_en = ExtResource("15_o68cm")
+image_ja = ExtResource("16_dsxq8")
+image_ko = ExtResource("17_qtc5s")
 
 [sub_resource type="Resource" id="Resource_i02uo"]
 script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_NIGHT_05_TITLE"
 description = "UI_TUTORIAL_NIGHT_05_DESCRIPTION"
 image = ExtResource("7_nj7cn")
+image_zh_tw = ExtResource("23_m0wbe")
+image_en = ExtResource("20_naunx")
+image_ja = ExtResource("21_040kk")
+image_ko = ExtResource("22_7t4vc")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="Resource" id="Resource_3ilc3"]
@@ -56,6 +116,10 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_NIGHT_06_TITLE"
 description = "UI_TUTORIAL_NIGHT_06_DESCRIPTION"
 image = ExtResource("7_b3wpr")
+image_zh_tw = ExtResource("28_ohqjn")
+image_en = ExtResource("25_bmmxw")
+image_ja = ExtResource("26_thfgt")
+image_ko = ExtResource("27_ntc74")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="Resource" id="Resource_yosn8"]
@@ -97,6 +161,10 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_DAY_01_TITLE"
 description = "UI_TUTORIAL_DAY_01_DESCRIPTION"
 image = ExtResource("9_p66ju")
+image_zh_tw = ExtResource("37_klix2")
+image_en = ExtResource("34_1aif1")
+image_ja = ExtResource("35_3nt4p")
+image_ko = ExtResource("36_bjwmh")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="Resource" id="Resource_kif1q"]
@@ -104,6 +172,10 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_DAY_02_TITLE"
 description = "UI_TUTORIAL_DAY_02_DESCRIPTION"
 image = ExtResource("10_3ilc3")
+image_zh_tw = ExtResource("38_2lf4i")
+image_en = ExtResource("35_4y14m")
+image_ja = ExtResource("36_brqn2")
+image_ko = ExtResource("37_vct02")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="Resource" id="Resource_7ieny"]
@@ -111,6 +183,10 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_DAY_03_TITLE"
 description = "UI_TUTORIAL_DAY_03_DESCRIPTION"
 image = ExtResource("11_yosn8")
+image_zh_tw = ExtResource("43_klix2")
+image_en = ExtResource("40_1aif1")
+image_ja = ExtResource("41_3nt4p")
+image_ko = ExtResource("42_bjwmh")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="Resource" id="Resource_fe0ni"]
@@ -118,6 +194,10 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_DAY_04_TITLE"
 description = "UI_TUTORIAL_DAY_04_DESCRIPTION"
 image = ExtResource("12_b3wpr")
+image_zh_tw = ExtResource("48_wkdp6")
+image_en = ExtResource("45_jctog")
+image_ja = ExtResource("46_dr7wh")
+image_ko = ExtResource("47_qgxxb")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="Resource" id="Resource_fh8en"]
@@ -125,6 +205,10 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_DAY_05_TITLE"
 description = "UI_TUTORIAL_DAY_05_DESCRIPTION"
 image = ExtResource("17_nj7cn")
+image_zh_tw = ExtResource("53_mvaha")
+image_en = ExtResource("50_i2aem")
+image_ja = ExtResource("51_4hxqh")
+image_ko = ExtResource("52_x777i")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="Resource" id="Resource_t8c5g"]
@@ -132,6 +216,10 @@ script = ExtResource("3_slide_data")
 title = "UI_TUTORIAL_DAY_06_TITLE"
 description = "UI_TUTORIAL_DAY_06_DESCRIPTION"
 image = ExtResource("18_57orn")
+image_zh_tw = ExtResource("58_51imw")
+image_en = ExtResource("55_ti7kw")
+image_ja = ExtResource("56_psj02")
+image_ko = ExtResource("57_weln6")
 metadata/_custom_type_script = "uid://dyml45imq64mo"
 
 [sub_resource type="StyleBoxFlat" id="StyleWindow"]
@@ -139,7 +227,7 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.16, 0.10, 0.06, 0.985)
+bg_color = Color(0.16, 0.1, 0.06, 0.985)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -229,7 +317,7 @@ content_margin_left = 24.0
 content_margin_top = 12.0
 content_margin_right = 24.0
 content_margin_bottom = 12.0
-bg_color = Color(0.34, 0.30, 0.25, 1)
+bg_color = Color(0.34, 0.3, 0.25, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -393,7 +481,7 @@ autowrap_mode = 3
 
 [node name="KeyboardHint" type="Label" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox" unique_id=2004421132]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.30, 0.25, 0.19, 1)
+theme_override_colors/font_color = Color(0.3, 0.25, 0.19, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 17
 text = "UI_TUTORIAL_KEYBOARD_HINT"
