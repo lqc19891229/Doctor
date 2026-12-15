@@ -258,7 +258,11 @@ func _refresh_tutorial_buttons() -> void:
 	if not day_unlocked:
 		day_tutorial_button.text += " · " + tr("UI_TUTORIAL_REVIEW_LOCKED")
 	var unlocked_count := int(night_unlocked) + int(day_unlocked)
-	tutorial_status_label.text = tr("UI_TUTORIAL_REVIEW_PROGRESS") % [unlocked_count, 2]
+	var progress_format := tr("UI_TUTORIAL_REVIEW_PROGRESS")
+	# 编辑器尚未重新导入 CSV 时，旧的 .translation 文件没有新键。
+	if progress_format == "UI_TUTORIAL_REVIEW_PROGRESS":
+		progress_format = "Tutorials unlocked: %d / %d"
+	tutorial_status_label.text = progress_format % [unlocked_count, 2]
 
 
 func _open_tutorial_menu() -> void:
