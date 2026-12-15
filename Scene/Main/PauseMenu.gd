@@ -3,6 +3,7 @@ extends CanvasLayer
 signal toggle_requested
 signal resume_requested
 signal settings_requested
+signal tutorial_requested(tutorial_set: int)
 signal manual_save_requested(slot_index: int)
 signal load_game_requested(slot_index: int)
 signal main_menu_requested
@@ -38,6 +39,14 @@ signal quit_requested
 @onready var load_status_label: Label = $DarkBackground/LoadSaveCenter/PanelContainer/MarginContainer/VBoxContainer/StatusLabel
 @onready var load_back_button: Button = $DarkBackground/LoadSaveCenter/PanelContainer/MarginContainer/VBoxContainer/BackButton
 
+@onready var tutorial_button: Button = $DarkBackground/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/TutorialButton
+@onready var tutorial_center: CenterContainer = $DarkBackground/TutorialCenter
+@onready var tutorial_title_label: Label = $DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer/TitleLabel
+@onready var tutorial_status_label: Label = $DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer/StatusLabel
+@onready var night_tutorial_button: Button = $DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer/NightTutorialButton
+@onready var day_tutorial_button: Button = $DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer/DayTutorialButton
+@onready var tutorial_back_button: Button = $DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer/BackButton
+
 var input_enabled: bool = true
 var pending_manual_overwrite_slot: int = -1
 var manual_overwrite_dialog: ConfirmationDialog = null
@@ -66,6 +75,10 @@ func refresh_language() -> void:
 	save_button.text = tr("UI_SAVE_GAME")
 	load_button.text = tr("UI_LOAD_SAVE")
 	settings_button.text = tr("UI_SETTINGS_TITLE")
+	tutorial_button.text = tr("UI_TUTORIAL_REVIEW")
+	tutorial_title_label.text = tr("UI_TUTORIAL_REVIEW")
+	tutorial_back_button.text = tr("UI_BACK")
+	_refresh_tutorial_buttons()
 	main_menu_button.text = tr("UI_RETURN_MENU")
 	quit_button.text = tr("UI_MENU_QUIT_GAME")
 	manual_save_title_label.text = tr("UI_MANUAL_SAVE")
@@ -144,6 +157,15 @@ func _ready() -> void:
 	if not load_back_button.pressed.is_connected(_on_load_back_pressed):
 		load_back_button.pressed.connect(_on_load_back_pressed)
 
+	if not tutorial_button.pressed.is_connected(_open_tutorial_menu):
+		tutorial_button.pressed.connect(_open_tutorial_menu)
+	if not night_tutorial_button.pressed.is_connected(_on_night_tutorial_pressed):
+		night_tutorial_button.pressed.connect(_on_night_tutorial_pressed)
+	if not day_tutorial_button.pressed.is_connected(_on_day_tutorial_pressed):
+		day_tutorial_button.pressed.connect(_on_day_tutorial_pressed)
+	if not tutorial_back_button.pressed.is_connected(_on_tutorial_back_pressed):
+		tutorial_back_button.pressed.connect(_on_tutorial_back_pressed)
+
 	_setup_manual_overwrite_dialog()
 	_setup_load_confirm_dialog()
 	refresh_language()
@@ -167,6 +189,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if load_confirm_dialog != null and load_confirm_dialog.visible:
 			load_confirm_dialog.hide()
 			pending_load_slot = -1
+			get_viewport().set_input_as_handled()
+			return
+
+		if visible and tutorial_center.visible:
+			_on_tutorial_back_pressed()
 			get_viewport().set_input_as_handled()
 			return
 
@@ -196,6 +223,7 @@ func show_menu() -> void:
 
 func hide_menu() -> void:
 	visible = false
+	tutorial_center.hide()
 	pending_manual_overwrite_slot = -1
 	pending_load_slot = -1
 	if manual_overwrite_dialog != null:
@@ -205,6 +233,7 @@ func hide_menu() -> void:
 
 
 func _show_main_pause_panel() -> void:
+	tutorial_center.hide()
 	if main_pause_center != null:
 		main_pause_center.visible = true
 	if manual_save_center != null:
@@ -216,7 +245,67 @@ func _show_main_pause_panel() -> void:
 		resume_button.grab_focus()
 
 
+# 教学回顾以剧情完成记录为准，兼容旧存档，不写入额外的存档字段。
+func _refresh_tutorial_buttons() -> void:
+	var night_unlocked := StoryManager.has_played_story("002")
+	var day_unlocked := StoryManager.has_played_story("003")
+	night_tutorial_button.disabled = not night_unlocked
+	day_tutorial_button.disabled = not day_unlocked
+	night_tutorial_button.text = tr("UI_TUTORIAL_REVIEW_NIGHT")
+	day_tutorial_button.text = tr("UI_TUTORIAL_REVIEW_DAY")
+	if not night_unlocked:
+		night_tutorial_button.text += " · " + tr("UI_TUTORIAL_REVIEW_LOCKED")
+	if not day_unlocked:
+		day_tutorial_button.text += " · " + tr("UI_TUTORIAL_REVIEW_LOCKED")
+	var unlocked_count := int(night_unlocked) + int(day_unlocked)
+	tutorial_status_label.text = tr("UI_TUTORIAL_REVIEW_PROGRESS") % [unlocked_count, 2]
+
+
+func _open_tutorial_menu() -> void:
+	main_pause_center.hide()
+	manual_save_center.hide()
+	load_save_center.hide()
+	tutorial_center.show()
+	_refresh_tutorial_buttons()
+	_focus_tutorial_button()
+
+
+func _focus_tutorial_button(preferred_set: int = -1) -> void:
+	if preferred_set == TutorialWindow.TutorialSet.DAY and not day_tutorial_button.disabled:
+		day_tutorial_button.grab_focus()
+	elif not night_tutorial_button.disabled:
+		night_tutorial_button.grab_focus()
+	elif not day_tutorial_button.disabled:
+		day_tutorial_button.grab_focus()
+	else:
+		tutorial_back_button.grab_focus()
+
+
+func restore_tutorial_menu(tutorial_set: int) -> void:
+	# 不调用 show_menu()，否则会回到暂停主菜单。
+	visible = true
+	_open_tutorial_menu()
+	_focus_tutorial_button(tutorial_set)
+
+
+func _on_night_tutorial_pressed() -> void:
+	if input_enabled and visible and tutorial_center.visible and not night_tutorial_button.disabled:
+		tutorial_requested.emit(TutorialWindow.TutorialSet.NIGHT)
+
+
+func _on_day_tutorial_pressed() -> void:
+	if input_enabled and visible and tutorial_center.visible and not day_tutorial_button.disabled:
+		tutorial_requested.emit(TutorialWindow.TutorialSet.DAY)
+
+
+func _on_tutorial_back_pressed() -> void:
+	_show_main_pause_panel()
+	if visible:
+		tutorial_button.grab_focus()
+
+
 func _open_manual_save_menu() -> void:
+	tutorial_center.hide()
 	if main_pause_center != null:
 		main_pause_center.visible = false
 	if load_save_center != null:
@@ -261,6 +350,7 @@ func _refresh_manual_save_buttons() -> void:
 
 
 func _open_load_game_menu() -> void:
+	tutorial_center.hide()
 	if main_pause_center != null:
 		main_pause_center.visible = false
 	if manual_save_center != null:
