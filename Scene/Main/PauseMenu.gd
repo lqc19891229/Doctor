@@ -445,6 +445,7 @@ func _setup_load_confirm_dialog() -> void:
 	load_confirm_dialog.title = tr("UI_LOAD_SAVE")
 	load_confirm_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(load_confirm_dialog)
+	load_confirm_dialog.get_label().add_theme_color_override("font_color", Color("#FFF1D6"))
 
 	if load_confirm_dialog.get_ok_button() != null:
 		load_confirm_dialog.get_ok_button().text = tr("UI_CONFIRM_LOAD")
