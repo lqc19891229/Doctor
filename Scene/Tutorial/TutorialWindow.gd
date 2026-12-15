@@ -206,7 +206,7 @@ func _refresh_page() -> void:
 		title_label.text = tr("UI_TUTORIAL_WINDOW_TITLE")
 		description_label.text = tr("UI_TUTORIAL_MISSING_SLIDE")
 	else:
-		page_image.texture = slide.image
+		page_image.texture = slide.get_localized_image()
 		title_label.text = tr(slide.title)
 		description_label.text = tr(slide.description)
 
