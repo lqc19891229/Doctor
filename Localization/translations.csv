@@ -19798,3 +19798,8 @@ STORY_028_02_015_SPEAKER,李东璧,李東璧,Li Dongbi,李東璧,이동벽
 STORY_028_02_015_TEXT,…,…,…,……,…
 STORY_028_03_001_SPEAKER,李东璧,李東璧,Li Dongbi,李東璧,이동벽
 STORY_028_03_001_TEXT,不对，我需要好好想想这是什么病，该开什么方。,不對，我需要好好想想這是什麼病，該開什麼方。,"No, that is not right. I need to think carefully about the illness and the proper prescription.",違う。これは何の病か、どんな処方を出すべきか、よく考えなければ。,"아니야, 이건 맞지 않아. 병증과 알맞은 처방을 신중히 다시 생각해야 해."
+UI_TUTORIAL_REVIEW,教学回顾,教學回顧,Tutorial Review,チュートリアルの復習,튜토리얼 다시 보기
+UI_TUTORIAL_REVIEW_NIGHT,夜间教学,夜間教學,Night Tutorial,夜のチュートリアル,밤 튜토리얼
+UI_TUTORIAL_REVIEW_DAY,白天教学,白天教學,Daytime Tutorial,昼のチュートリアル,낮 튜토리얼
+UI_TUTORIAL_REVIEW_LOCKED,未解锁,未解鎖,Locked,未解放,잠김
+UI_TUTORIAL_REVIEW_PROGRESS,已解锁教学 %d / %d,已解鎖教學 %d / %d,Tutorials unlocked: %d / %d,解放済み %d / %d,해금된 튜토리얼 %d / %d

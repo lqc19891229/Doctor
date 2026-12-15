@@ -287,6 +287,7 @@ func _connect_overlay_menu_signals() -> void:
 			"toggle_requested": Callable(self, "_on_pause_toggle_requested"),
 			"resume_requested": Callable(self, "_on_pause_resume_requested"),
 			"settings_requested": Callable(self, "_on_pause_settings_requested"),
+			"tutorial_requested": Callable(self, "_on_pause_tutorial_requested"),
 			"manual_save_requested": Callable(self, "_on_pause_manual_save_requested"),
 			"load_game_requested": Callable(self, "_on_pause_load_game_requested"),
 			"main_menu_requested": Callable(self, "_on_pause_main_menu_requested"),
@@ -806,6 +807,9 @@ func _on_quit_game_button_pressed() -> void:
 # Pause Menu / Settings
 # =========================================================
 func _on_pause_toggle_requested() -> void:
+	# 教学窗口自己处理 ESC，不允许其打开时切换暂停菜单。
+	if is_instance_valid(tutorial_window) and (tutorial_window as Control).visible:
+		return
 	# Settings 自己处理 ESC；打开时 PauseMenu 不应再切换。
 	if settings_layer != null and settings_layer.visible:
 		return
@@ -877,6 +881,46 @@ func _on_pause_resume_requested() -> void:
 
 func _on_pause_settings_requested() -> void:
 	_open_settings_menu()
+
+
+func _on_pause_tutorial_requested(tutorial_set: int) -> void:
+	if not pause_menu_layer.visible or not get_tree().paused:
+		return
+	# 再检查解锁条件，避免通过其他信号打开尚未解锁的教学。
+	match tutorial_set:
+		TutorialWindow.TutorialSet.NIGHT:
+			if not StoryManager.has_played_story("002"):
+				return
+		TutorialWindow.TutorialSet.DAY:
+			if not StoryManager.has_played_story("003"):
+				return
+		_:
+			return
+
+	var window := _get_or_create_tutorial_window() as TutorialWindow
+	if window == null or window.visible:
+		return
+	if tutorial_set == TutorialWindow.TutorialSet.NIGHT and window.slides.is_empty():
+		return
+	if tutorial_set == TutorialWindow.TutorialSet.DAY and window.day_slides.is_empty():
+		return
+
+	# 隐藏底层菜单并禁用输入，但保留 SceneTree.paused = true。
+	_set_pause_menu_input_enabled(false)
+	pause_menu_layer.hide()
+	window.closed.connect(_on_tutorial_review_closed.bind(tutorial_set), CONNECT_ONE_SHOT)
+	match tutorial_set:
+		TutorialWindow.TutorialSet.NIGHT:
+			window.open_night_tutorial(0)
+		TutorialWindow.TutorialSet.DAY:
+			window.open_day_tutorial(0)
+
+
+func _on_tutorial_review_closed(_completed: bool, tutorial_set: int) -> void:
+	# 回顾结束后仍暂停，直到玩家主动点击继续游戏。
+	get_tree().paused = true
+	_set_pause_menu_input_enabled(true)
+	pause_menu_layer.call("restore_tutorial_menu", tutorial_set)
 
 
 func _on_pause_manual_save_requested(slot_index: int) -> void:

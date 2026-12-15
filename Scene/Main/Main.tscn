@@ -406,7 +406,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="PauseMenuLayer/DarkBackground/CenterContainer" unique_id=2093096630]
-custom_minimum_size = Vector2(420, 680)
+custom_minimum_size = Vector2(440, 764)
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PauseMenuLayer/DarkBackground/CenterContainer/PanelContainer" unique_id=664722709]
@@ -443,6 +443,12 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "UI_LOAD_SAVE"
+
+[node name="TutorialButton" type="Button" parent="PauseMenuLayer/DarkBackground/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "UI_TUTORIAL_REVIEW"
 
 [node name="SettingsButton" type="Button" parent="PauseMenuLayer/DarkBackground/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1198081317]
 custom_minimum_size = Vector2(0, 64)
@@ -617,6 +623,59 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
+text = "UI_BACK"
+
+[node name="TutorialCenter" type="CenterContainer" parent="PauseMenuLayer/DarkBackground"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PauseMenuLayer/DarkBackground/TutorialCenter"]
+custom_minimum_size = Vector2(600, 440)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseMenuLayer/DarkBackground/TutorialCenter/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuLayer/DarkBackground/TutorialCenter/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="PauseMenuLayer/DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "UI_TUTORIAL_REVIEW"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="PauseMenuLayer/DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="NightTutorialButton" type="Button" parent="PauseMenuLayer/DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "UI_TUTORIAL_REVIEW_NIGHT"
+
+[node name="DayTutorialButton" type="Button" parent="PauseMenuLayer/DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "UI_TUTORIAL_REVIEW_DAY"
+
+[node name="BackButton" type="Button" parent="PauseMenuLayer/DarkBackground/TutorialCenter/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "UI_BACK"
 
 [node name="SettingsLayer" type="CanvasLayer" parent="." unique_id=691791985]
