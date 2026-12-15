@@ -220,6 +220,7 @@ func _show_save_failure_dialog() -> void:
 	dialog.dialog_text = tr("UI_SAVE_FAILED")
 	dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(dialog)
+	dialog.get_label().add_theme_color_override("font_color", Color("#FFF1D6"))
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered()
@@ -1087,6 +1088,7 @@ func _setup_pause_confirm_dialogs() -> void:
 		)
 		return_to_menu_confirm_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(return_to_menu_confirm_dialog)
+		return_to_menu_confirm_dialog.get_label().add_theme_color_override("font_color", Color("#FFF1D6"))
 
 		if return_to_menu_confirm_dialog.get_ok_button() != null:
 			return_to_menu_confirm_dialog.get_ok_button().text = tr("UI_RETURN_MENU")
@@ -1123,6 +1125,7 @@ func _setup_pause_confirm_dialogs() -> void:
 		)
 		quit_game_confirm_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(quit_game_confirm_dialog)
+		quit_game_confirm_dialog.get_label().add_theme_color_override("font_color", Color("#FFF1D6"))
 
 		if quit_game_confirm_dialog.get_ok_button() != null:
 			quit_game_confirm_dialog.get_ok_button().text = tr("UI_MENU_QUIT_GAME")
