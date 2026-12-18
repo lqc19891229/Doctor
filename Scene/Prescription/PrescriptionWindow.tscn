@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://c1kldxjoeyc78"]
+
+[ext_resource type="Script" uid="uid://dd4y12yn0ilkd" path="res://Scene/Prescription/PrescriptionWindow.gd" id="1_e60oy"]
+[ext_resource type="PackedScene" uid="uid://cbsehhhrv63ek" path="res://Scene/PlayerHint/PlayerHintWindow.tscn" id="2_xa6n0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xa6n0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thr5s"]
+bg_color = Color(0.22745098, 0.14117648, 0.078431375, 1)
+
+[sub_resource type="Theme" id="Theme_rh3ht"]
+default_font_size = 24
+
+[sub_resource type="Theme" id="Theme_h50ok"]
+default_font_size = 24
+
+[sub_resource type="Theme" id="Theme_o3aco"]
+default_font_size = 24
+
+[node name="PrescriptionWindow" type="Window" unique_id=901784337]
+oversampling_override = 1.0
+title = "UI_PRESCRIPTION_WINDOW_TITLE"
+position = Vector2i(0, 36)
+size = Vector2i(990, 1000)
+min_size = Vector2i(800, 1000)
+script = ExtResource("1_e60oy")
+
+[node name="PlayerHintWindow" parent="." unique_id=1059458014 instance=ExtResource("2_xa6n0")]
+visible = false
+
+[node name="PrescriptionLayout" type="VBoxContainer" parent="." unique_id=1762507914]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="DiseaseSelectRow" type="VBoxContainer" parent="PrescriptionLayout" unique_id=1790741229]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Label" type="Label" parent="PrescriptionLayout/DiseaseSelectRow" unique_id=1198568759]
+theme_type_variation = &"OutlinedLightLabel"
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_xa6n0")
+text = "UI_PRESCRIPTION_DIAGNOSE"
+
+[node name="DiseaseSearch" type="LineEdit" parent="PrescriptionLayout/DiseaseSelectRow" unique_id=407987413]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+placeholder_text = "UI_PRESCRIPTION_SEARCH_DISEASE"
+clear_button_enabled = true
+
+[node name="DiseaseListScroll" type="ScrollContainer" parent="PrescriptionLayout/DiseaseSelectRow" unique_id=261389170]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_thr5s")
+
+[node name="DiseaseList" type="GridContainer" parent="PrescriptionLayout/DiseaseSelectRow/DiseaseListScroll" unique_id=612361927]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_rh3ht")
+columns = 4
+
+[node name="PrescriptionView" type="VBoxContainer" parent="PrescriptionLayout" unique_id=1663844928]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Label" type="Label" parent="PrescriptionLayout/PrescriptionView" unique_id=2088633422]
+theme_type_variation = &"OutlinedLightLabel"
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "UI_PRESCRIPTION_PRESCRIBE"
+
+[node name="RoleContainer" type="HBoxContainer" parent="PrescriptionLayout/PrescriptionView" unique_id=377783294]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="JunPanel" type="Panel" parent="PrescriptionLayout/PrescriptionView/RoleContainer" unique_id=691344502]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PrescriptionLayout/PrescriptionView/RoleContainer/JunPanel" unique_id=156482431]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="JunTitle" type="Label" parent="PrescriptionLayout/PrescriptionView/RoleContainer/JunPanel/VBoxContainer" unique_id=135647991]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "UI_PRESCRIPTION_ROLE_JUN_SHORTCUT"
+
+[node name="JunList" type="ItemList" parent="PrescriptionLayout/PrescriptionView/RoleContainer/JunPanel/VBoxContainer" unique_id=931144293]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+
+[node name="ChenPanel" type="Panel" parent="PrescriptionLayout/PrescriptionView/RoleContainer" unique_id=847712501]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ChenPanel" unique_id=924826296]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="ChenTitle" type="Label" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ChenPanel/VBoxContainer" unique_id=1646800110]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "UI_PRESCRIPTION_ROLE_CHEN_SHORTCUT"
+
+[node name="ChenList" type="ItemList" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ChenPanel/VBoxContainer" unique_id=622450247]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+
+[node name="ZuoPanel" type="Panel" parent="PrescriptionLayout/PrescriptionView/RoleContainer" unique_id=264077269]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ZuoPanel" unique_id=315027111]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ZuoTitle" type="Label" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ZuoPanel/VBoxContainer" unique_id=356262114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "UI_PRESCRIPTION_ROLE_ZUO_SHORTCUT"
+
+[node name="ZuoList" type="ItemList" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ZuoPanel/VBoxContainer" unique_id=97672710]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+
+[node name="ShiPanel" type="Panel" parent="PrescriptionLayout/PrescriptionView/RoleContainer" unique_id=1331325757]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ShiPanel" unique_id=1826330251]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShiTitle" type="Label" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ShiPanel/VBoxContainer" unique_id=351366563]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "UI_PRESCRIPTION_ROLE_SHI_SHORTCUT"
+
+[node name="ShiList" type="ItemList" parent="PrescriptionLayout/PrescriptionView/RoleContainer/ShiPanel/VBoxContainer" unique_id=421256194]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+
+[node name="HerbSelectRow" type="HBoxContainer" parent="PrescriptionLayout" unique_id=590644925]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="HerbSearchColumn" type="VBoxContainer" parent="PrescriptionLayout/HerbSelectRow" unique_id=498839916]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HerbSearch" type="LineEdit" parent="PrescriptionLayout/HerbSelectRow/HerbSearchColumn" unique_id=1590971093]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+placeholder_text = "UI_PRESCRIPTION_SEARCH_HERB"
+clear_button_enabled = true
+
+[node name="HerbListScroll" type="ScrollContainer" parent="PrescriptionLayout/HerbSelectRow/HerbSearchColumn" unique_id=205035393]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_thr5s")
+
+[node name="HerbList" type="GridContainer" parent="PrescriptionLayout/HerbSelectRow/HerbSearchColumn/HerbListScroll" unique_id=444528469]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_h50ok")
+columns = 4
+
+[node name="HerbEditColumn" type="VBoxContainer" parent="PrescriptionLayout/HerbSelectRow" unique_id=1629682234]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+
+[node name="UnitOption" type="OptionButton" parent="PrescriptionLayout/HerbSelectRow/HerbEditColumn" unique_id=528436743]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_o3aco")
+
+[node name="ClearPrescriptionButton" type="Button" parent="PrescriptionLayout/HerbSelectRow/HerbEditColumn" unique_id=1321691136]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+text = "UI_PRESCRIPTION_CLEAR"
+
+[node name="SubmitButton" type="Button" parent="PrescriptionLayout/HerbSelectRow/HerbEditColumn" unique_id=1983814487]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+text = "UI_PRESCRIPTION_SUBMIT"

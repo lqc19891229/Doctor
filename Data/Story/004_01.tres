@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="StoryData" format=3]
+
+[ext_resource type="Script" path="res://System/Story/StoryLine.gd" id="1_storyline"]
+[ext_resource type="Script" path="res://System/Story/StoryData.gd" id="2_storydata"]
+[ext_resource type="Resource" path="res://Data/Disease/xin_yang_xu.tres" id="clinic_disease_1"]
+[ext_resource type="Texture2D" path="res://Assets/Portrait/StoryNpc/gu_wen/gu_wen.png" id="clinic_npc_portrait_1"]
+[ext_resource type="Texture2D" path="res://Assets/Background/004/004.png" id="background_2"]
+[ext_resource type="Texture2D" path="res://Assets/Portrait/StoryNpc/li_yan_wen/li_yan_wen.png" id="portrait_3"]
+[ext_resource type="Texture2D" path="res://Assets/Portrait/StoryNpc/li_dong_bi/li_dong_bi.png" id="portrait_4"]
+
+[sub_resource type="Resource" id="StoryLine_001"]
+script = ExtResource("1_storyline")
+line_type = "dialogue"
+portrait_side = "left"
+inactive_portrait_mode = "dim"
+speaker = "顾问"
+text = "言闻兄别来无恙啊。"
+portrait = ExtResource("clinic_npc_portrait_1")
+background = ExtResource("background_2")
+[sub_resource type="Resource" id="StoryLine_002"]
+script = ExtResource("1_storyline")
+line_type = "dialogue"
+portrait_side = "mid"
+inactive_portrait_mode = "dim"
+speaker = "李言闻"
+text = "哎哟，是日岩兄啊，失迎失迎。"
+portrait = ExtResource("portrait_3")
+[sub_resource type="Resource" id="StoryLine_003"]
+script = ExtResource("1_storyline")
+line_type = "dialogue"
+portrait_side = "left"
+inactive_portrait_mode = "dim"
+speaker = "顾问"
+text = "东璧近来如何啊？"
+portrait = ExtResource("clinic_npc_portrait_1")
+[sub_resource type="Resource" id="StoryLine_004"]
+script = ExtResource("1_storyline")
+line_type = "dialogue"
+portrait_side = "mid"
+inactive_portrait_mode = "dim"
+speaker = "李言闻"
+text = "和我学了一年多医术，现在啊已经能自己出诊了。你还别说，这小子学得挺快，医馆让他打理，我也清闲许多。"
+portrait = ExtResource("portrait_3")
+[sub_resource type="Resource" id="StoryLine_005"]
+script = ExtResource("1_storyline")
+line_type = "dialogue"
+portrait_side = "right"
+inactive_portrait_mode = "dim"
+speaker = "李东璧"
+text = "顾先生，学生有礼了。"
+portrait = ExtResource("portrait_4")
+[sub_resource type="Resource" id="StoryLine_006"]
+script = ExtResource("1_storyline")
+line_type = "dialogue"
+portrait_side = "left"
+inactive_portrait_mode = "dim"
+speaker = "顾问"
+text = "正好我这几日不怎么舒服，东璧你给我看看。"
+portrait = ExtResource("clinic_npc_portrait_1")
+
+[resource]
+script = ExtResource("2_storydata")
+story_id = "004_01"
+story_name = "老师心阳虚"
+condition_scene = "night"
+condition_day = 3
+condition_money_op = ""
+condition_money = 0
+condition_reputation_op = ""
+condition_reputation = 0
+condition_entry_id = ""
+condition_story_id = ""
+condition_treatment_result = ""
+after_play = "night"
+clinic_npc_id = "gu_wen"
+money_change = 0
+reputation_points_change = 0
+experience_points_change = 0
+play_once = true
+sort_index = 0
+clinic_disease = ExtResource("clinic_disease_1")
+clinic_npc_portrait = ExtResource("clinic_npc_portrait_1")
+lines = Array[ExtResource("1_storyline")]([SubResource("StoryLine_001"), SubResource("StoryLine_002"), SubResource("StoryLine_003"), SubResource("StoryLine_004"), SubResource("StoryLine_005"), SubResource("StoryLine_006")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DiseaseData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://System/Disease/DiseaseData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+disease_id = "pi_yang_xu"
+disease_name = "脾阳虚"
+Symptoms = Array[String](["不舒服", "拉肚子", "肚子疼"])
+detail_text = "脾阳虚\n\n【病机】脾气久虚，脾阳不足、虚寒内生、运化腐熟无权。\n\n【症状】食少纳呆、脘腹冷痛，喜温喜按；大便清稀溏薄，甚至完谷不化；畏寒肢冷、四肢不温、神疲乏力；口淡不渴、面色㿠白或萎黄；或肢体浮肿、白带清稀量多。\n\n【脉象】\n右关（脾）：波峰低，脉搏次数少，波宽宽\n\n【标准方】理中丸"
+recommended_formula_id = "li_zhong_wan"
+exterior_qi = 1.0
+exterior_blood = 1.0
+exterior_cold_hot = 1.0
+exterior_wet_dry = 1.0
+heart_qi = 1.0
+heart_blood = 1.0
+heart_cold_hot = 1.0
+heart_wet_dry = 1.0
+liver_qi = 1.0
+liver_blood = 1.0
+liver_cold_hot = 1.0
+liver_wet_dry = 1.0
+spleen_qi = 0.5
+spleen_blood = 1.0
+spleen_cold_hot = 0.5
+spleen_wet_dry = 1.5
+lung_qi = 1.0
+lung_blood = 1.0
+lung_cold_hot = 1.0
+lung_wet_dry = 1.0
+kidney_yin_qi = 1.0
+kidney_yin_blood = 1.0
+kidney_yin_cold_hot = 1.0
+kidney_yin_wet_dry = 1.0
+kidney_yang_qi = 1.0
+kidney_yang_blood = 1.0
+kidney_yang_cold_hot = 1.0
+kidney_yang_wet_dry = 1.0

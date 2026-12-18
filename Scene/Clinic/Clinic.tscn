@@ -1,0 +1,351 @@
+[gd_scene format=3 uid="uid://brf2blpetnvs1"]
+
+[ext_resource type="Script" uid="uid://d3fc1n20xbhxf" path="res://Scene/Clinic/Clinic.gd" id="1_y7fei"]
+[ext_resource type="Script" uid="uid://cse2gud2bttup" path="res://System/Npc/NpcManager.gd" id="2_l04vw"]
+[ext_resource type="Texture2D" uid="uid://cdktg72vwwrl1" path="res://Assets/UI/TopBar.png" id="3_h03xl"]
+[ext_resource type="Texture2D" uid="uid://beh11qrqyui5g" path="res://Assets/Background/clinic/clinic_table.png" id="4_k4yeq"]
+[ext_resource type="PackedScene" uid="uid://c1kldxjoeyc78" path="res://Scene/Prescription/PrescriptionWindow.tscn" id="5_h552d"]
+[ext_resource type="PackedScene" uid="uid://rfnj1k2mnruh" path="res://Scene/ClinicalLogWindow/ClinicalLogWindow.tscn" id="5_ruh48"]
+[ext_resource type="Texture2D" uid="uid://cj4x1r4vgs5al" path="res://Assets/UI/F1.png" id="6_gqttm"]
+[ext_resource type="PackedScene" uid="uid://b24f211e0acte" path="res://Scene/Pulse/PulseWindow.tscn" id="6_k4yeq"]
+[ext_resource type="Texture2D" uid="uid://bvvfhbe8p7oly" path="res://Assets/UI/F2.png" id="7_8hef0"]
+[ext_resource type="Script" uid="uid://dysun4xflegyp" path="res://Scene/Clinic/ClinicWindowController.gd" id="8_436d3"]
+[ext_resource type="Texture2D" uid="uid://bxi0kf4jsiwo6" path="res://Assets/UI/F3.png" id="8_m31mf"]
+[ext_resource type="Script" uid="uid://d06u1pfx3kdqv" path="res://Scene/Clinic/PolygonHotspot.gd" id="9_qtjht"]
+[ext_resource type="Texture2D" uid="uid://bun4qmh7amvw2" path="res://Assets/UI/silver_ingot.png" id="9_silver_ingot"]
+[ext_resource type="Texture2D" uid="uid://drj3b721nd3p5" path="res://Assets/UI/copper_coin.png" id="10_copper_coin"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4yeq"]
+bg_color = Color(0.18039216, 0.10980392, 0.05490196, 0.9490196)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l04vw"]
+bg_color = Color(0.18039216, 0.10980392, 0.05490196, 0.9490196)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l04vw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_436d3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h552d"]
+
+[node name="Clinic" type="Control" unique_id=360139135]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_y7fei")
+
+[node name="Background" type="Panel" parent="." unique_id=1223342041]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 28.0
+mouse_filter = 2
+
+[node name="BackgroundImage" type="TextureRect" parent="Background" unique_id=341227285]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Portrait" type="TextureRect" parent="Background" unique_id=1942009436]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 220.0
+offset_right = 850.0
+offset_bottom = 980.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TableImage" type="TextureRect" parent="Background" unique_id=1636941482]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -841.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_k4yeq")
+
+[node name="PulseHintIcon" type="TextureRect" parent="Background/TableImage" unique_id=2143011001]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.21300001
+anchor_top = 0.71000004
+anchor_right = 0.21300001
+anchor_bottom = 0.71000004
+offset_left = -31.960022
+offset_top = -32.110046
+offset_right = 32.039978
+offset_bottom = 31.889954
+mouse_filter = 2
+texture = ExtResource("6_gqttm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PrescriptionHintIcon" type="TextureRect" parent="Background/TableImage" unique_id=2143011002]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.476
+anchor_top = 0.763
+anchor_right = 0.476
+anchor_bottom = 0.763
+offset_left = -32.920044
+offset_top = -31.682983
+offset_right = 31.079956
+offset_bottom = 32.317017
+mouse_filter = 2
+texture = ExtResource("7_8hef0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClinicalLogHintIcon" type="TextureRect" parent="Background/TableImage" unique_id=2143011003]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.79200006
+anchor_top = 0.72300005
+anchor_right = 0.79200006
+anchor_bottom = 0.72300005
+offset_left = -32.640137
+offset_top = -32.04303
+offset_right = 31.359863
+offset_bottom = 31.95697
+mouse_filter = 2
+texture = ExtResource("8_m31mf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DeskHotspots" type="Control" parent="Background/TableImage" unique_id=1548322560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PulseHotspot" type="Area2D" parent="Background/TableImage/DeskHotspots" unique_id=1690967363]
+script = ExtResource("9_qtjht")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Background/TableImage/DeskHotspots/PulseHotspot" unique_id=1445782703]
+polygon = PackedVector2Array(303, 661, 417, 667, 438, 658, 536, 591, 540, 578, 530, 561, 496, 550, 460, 548, 423, 551, 406, 559, 307, 614, 282, 632, 278, 645, 286, 656)
+
+[node name="Polygon2D" type="Polygon2D" parent="Background/TableImage/DeskHotspots/PulseHotspot" unique_id=764630205]
+visible = false
+z_index = 10
+color = Color(1.0627335, 0.9528078, 0.4920603, 1)
+
+[node name="PrescriptionHotspot" type="Area2D" parent="Background/TableImage/DeskHotspots" unique_id=1144574896]
+script = ExtResource("9_qtjht")
+action = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Background/TableImage/DeskHotspots/PrescriptionHotspot" unique_id=1171669217]
+polygon = PackedVector2Array(754, 589, 676, 719, 1124, 720, 1092, 589)
+
+[node name="Polygon2D" type="Polygon2D" parent="Background/TableImage/DeskHotspots/PrescriptionHotspot" unique_id=1520027889]
+visible = false
+z_index = 10
+color = Color(1.0627335, 0.9528078, 0.4920603, 1)
+
+[node name="ClinicalLogHotspot" type="Area2D" parent="Background/TableImage/DeskHotspots" unique_id=1603995879]
+script = ExtResource("9_qtjht")
+action = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Background/TableImage/DeskHotspots/ClinicalLogHotspot" unique_id=1475135723]
+polygon = PackedVector2Array(1671, 737, 1676, 664, 1529, 548, 1315, 550, 1311, 627, 1390, 742)
+
+[node name="Polygon2D" type="Polygon2D" parent="Background/TableImage/DeskHotspots/ClinicalLogHotspot" unique_id=1381166044]
+visible = false
+z_index = 10
+color = Color(1.0627335, 0.9528078, 0.4920603, 1)
+
+[node name="NpcNameLabel" type="Label" parent="Background" unique_id=2033521846]
+theme_type_variation = &"LightLabel"
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 0
+offset_left = 750.0
+offset_top = 700.0
+offset_right = 850.0
+offset_bottom = 750.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_k4yeq")
+text = "UI_PATIENT_NAME_PLACEHOLDER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NpcDialogueLabel" type="RichTextLabel" parent="Background" unique_id=286635915]
+theme_type_variation = &"LightRichText"
+layout_mode = 0
+offset_left = 700.0
+offset_top = 400.0
+offset_right = 1300.0
+offset_bottom = 440.0
+theme_override_font_sizes/normal_font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_l04vw")
+text = "UI_PATIENT_DIALOGUE_PLACEHOLDER"
+fit_content = true
+scroll_active = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=744765107]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="Panel" parent="VBoxContainer" unique_id=186874863]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopBar" unique_id=2033599783]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_h03xl")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar" unique_id=369088393]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DayLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1631137196]
+theme_type_variation = &"OutlinedLightLabel"
+physics_interpolation_mode = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 5.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxEmpty_l04vw")
+text = "UI_TOPBAR_DATE_PLACEHOLDER"
+
+[node name="TimeDisplay" type="HBoxContainer" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1763355432]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 29.0
+theme_override_constants/separation = 8
+
+[node name="TimeLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/TimeDisplay" unique_id=583757275]
+theme_type_variation = &"OutlinedLightLabel"
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxEmpty_436d3")
+text = "UI_TOPBAR_TIME_PLACEHOLDER"
+
+[node name="TimeIcon" type="TextureRect" parent="VBoxContainer/TopBar/HBoxContainer/TimeDisplay" unique_id=1351442177]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+tooltip_text = "UI_CURRENT_SHICHEN"
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReputationPoint" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=55916187]
+theme_type_variation = &"OutlinedLightLabel"
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_stretch_ratio = 2.0
+theme_override_font_sizes/font_size = 25
+text = "UI_TOPBAR_REPUTATION_PLACEHOLDER"
+
+[node name="MoneyPoint" type="Label" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1857329256]
+theme_type_variation = &"OutlinedLightLabel"
+visible = false
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 25
+text = "UI_TOPBAR_MONEY_PLACEHOLDER"
+
+[node name="MoneyContainer" type="HBoxContainer" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1727319860]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_stretch_ratio = 4.0
+theme_override_constants/separation = 4
+
+[node name="DebtLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=685171041]
+theme_type_variation = &"OutlinedLightLabel"
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "UI_MONEY_DEBT_SHORT"
+vertical_alignment = 1
+
+[node name="SilverIcon" type="TextureRect" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=100593002]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_silver_ingot")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LiangLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=207054282]
+theme_type_variation = &"OutlinedLightLabel"
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "UI_MONEY_LIANG_ZERO"
+vertical_alignment = 1
+
+[node name="CopperIcon" type="TextureRect" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=109453948]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_copper_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WenLabel" type="Label" parent="VBoxContainer/TopBar/HBoxContainer/MoneyContainer" unique_id=962271678]
+theme_type_variation = &"OutlinedLightLabel"
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "UI_MONEY_WEN_ZERO"
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=922939220]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_h552d")
+
+[node name="PrescriptionWindow" parent="." unique_id=901784337 instance=ExtResource("5_h552d")]
+visible = false
+
+[node name="PulseWindow" parent="." unique_id=50916568 instance=ExtResource("6_k4yeq")]
+visible = false
+
+[node name="ClinicalLogWindow" parent="." unique_id=1159353037 instance=ExtResource("5_ruh48")]
+visible = false
+
+[node name="NpcManager" type="Node" parent="." unique_id=1143092364]
+script = ExtResource("2_l04vw")
+
+[node name="ClinicWindowController" type="Node" parent="." unique_id=213865568]
+script = ExtResource("8_436d3")

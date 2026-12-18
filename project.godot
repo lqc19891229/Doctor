@@ -1,19 +1,101 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
-config/name="大王，等我！"
+
+config/name="Doctor"
+run/main_scene="res://Scene/Disclaimer/Disclaimer.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-run/main_scene="res://village.tscn"
+config/icon="uid://j1eb8vlu2muq"
+config/windows_native_icon="res://Assets/UI/doctor_shortcut_icon.ico"
+
+[audio]
+
+buses/default_bus_layout="uid://ba0u20txyksl6"
+
+[autoload]
+
+FormulaDB="*uid://bu22qb68brdh"
+DiseaseDB="*uid://eqa2shxsxbe"
+BookEntryDB="*uid://b8nx7e8bkaaot"
+BookDB="*uid://ckaw5q24k0cfb"
+HerbDB="*uid://botxi4gauhtuh"
+Unlock="*uid://c66vpcevgornl"
+SteamAchievements="*res://System/Steam/SteamAchievements.gd"
+LanguageManager="*res://System/Localization/LanguageManager.gd"
+Records="*res://System/Records/RecordsManager.gd"
+GameTime="*uid://dg7u7ov4nidsb"
+SaveManager="*uid://bneb5ndife64f"
+StoryManager="*uid://bn72sps8x3c2o"
+MusicManager="*uid://wsf1o8q26bm5"
+AmbientManager="*uid://1owxd0hrdwxa"
+SfxManager="*uid://cp0r0yjix6bdh"
 
 [display]
-window/size/viewport_width=1600
-window/size/viewport_height=900
-window/size/window_width_override=1280
-window/size/window_height_override=720
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
+
+[editor]
+
+export/convert_text_resources_to_binary=false
+
+[gui]
+
+theme/custom="res://UI/ClassicalTheme.tres"
+theme/custom_font="res://Assets/Fonts/SourceHanSerifSC-Regular.otf"
+
+[input]
+
+pulse_right_chi={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":113,"location":0,"echo":false,"script":null)
+]
+}
+pulse_right_guan={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
+]
+}
+pulse_right_cun={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":90,"key_label":0,"unicode":122,"location":0,"echo":false,"script":null)
+]
+}
+pulse_left_chi={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":119,"location":0,"echo":false,"script":null)
+]
+}
+pulse_left_guan={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":115,"location":0,"echo":false,"script":null)
+]
+}
+pulse_left_cun={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":88,"key_label":0,"unicode":120,"location":0,"echo":false,"script":null)
+]
+}
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://Localization/translations.zh_CN.translation", "res://Localization/translations.zh_TW.translation", "res://Localization/translations.en.translation", "res://Localization/translations.ja.translation", "res://Localization/translations.ko.translation")
 
 [rendering]
+
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.045,0.11,0.12,1)

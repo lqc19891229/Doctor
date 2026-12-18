@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DiseaseBookEntryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://System/Book/BookEntry/DiseaseBookEntryData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+entry_id = "han_zhi_gan_mai"
+book_id = "zhu_bing_yuan_hou_lun"
+title = "寒滞肝脉"
+sort_index = 33
+detail_text = "寒滞肝脉\n\n【病机】外感寒邪、凝滞肝经，肝脉拘急、气血阻滞、阳气被遏，属实寒证。\n\n【症状】少腹冷痛、睾丸坠胀冷痛、疝气痛；巅顶头痛、畏寒喜暖、得温痛减、遇寒加重；四肢厥冷、面色青白。\n\n【脉象】\n左关（肝）：脉搏次数少\n\n【标准方】暖肝煎"
+disease_id = "han_zhi_gan_mai"

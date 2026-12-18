@@ -1,0 +1,533 @@
+[gd_scene format=3 uid="uid://us4ohx6l23pa"]
+
+[ext_resource type="Script" uid="uid://bsl5lohjo71v" path="res://Scene/Tutorial/TutorialWindow.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://bas0ewdnmpdaq" path="res://Assets/Fonts/SourceHanSerifSC-Regular.otf" id="2_font"]
+[ext_resource type="Script" uid="uid://dyml45imq64mo" path="res://Scene/Tutorial/TutorialSlideData.gd" id="3_slide_data"]
+[ext_resource type="Texture2D" uid="uid://cxfowng2ce4de" path="res://Assets/Tutorial/night.png" id="3_t4jru"]
+[ext_resource type="Texture2D" uid="uid://cyixrkde5sfop" path="res://Assets/Tutorial/readbook3.png" id="4_0xbrs"]
+[ext_resource type="Texture2D" uid="uid://dtgd1p440eue" path="res://Assets/Tutorial/readbook.png" id="4_b3wpr"]
+[ext_resource type="Texture2D" uid="uid://degd6jb87077a" path="res://Assets/Tutorial/readbook2.png" id="5_jp6bf"]
+[ext_resource type="Texture2D" uid="uid://cp8t1q72x0w1s" path="res://Assets/Tutorial/pulse1.png" id="5_spwkb"]
+[ext_resource type="Texture2D" uid="uid://ctmu0onleceok" path="res://Assets/Tutorial/EN/readbook.png" id="5_us5u2"]
+[ext_resource type="Texture2D" uid="uid://cxaemutj3tbfr" path="res://Assets/Tutorial/pulse2.png" id="6_64xyy"]
+[ext_resource type="Texture2D" uid="uid://k78thsuil4r0" path="res://Assets/Tutorial/JA/readbook.png" id="6_n2jgo"]
+[ext_resource type="Texture2D" uid="uid://mvd7hfk72dmy" path="res://Assets/Tutorial/readbook5.png" id="7_b3wpr"]
+[ext_resource type="Texture2D" uid="uid://dlqm7kf0g3cq3" path="res://Assets/Tutorial/pulse4.png" id="7_go6xm"]
+[ext_resource type="Texture2D" uid="uid://dgiu7gxbt5plf" path="res://Assets/Tutorial/KO/readbook.png" id="7_ncwk2"]
+[ext_resource type="Texture2D" uid="uid://c5j1r2f3ui82i" path="res://Assets/Tutorial/readbook4.png" id="7_nj7cn"]
+[ext_resource type="Texture2D" uid="uid://bbsxtjad52y52" path="res://Assets/Tutorial/TW/readbook.png" id="8_1bnwc"]
+[ext_resource type="Texture2D" uid="uid://ujwinw3k434u" path="res://Assets/Tutorial/pulse6.png" id="8_p66ju"]
+[ext_resource type="Texture2D" uid="uid://jawwya15dfyt" path="res://Assets/Tutorial/clinic.png" id="9_p66ju"]
+[ext_resource type="Texture2D" uid="uid://cwg8riqxhnlnh" path="res://Assets/Tutorial/pulse.png" id="10_3ilc3"]
+[ext_resource type="Texture2D" uid="uid://b5o1ug8faod76" path="res://Assets/Tutorial/EN/readbook2.png" id="10_it0qx"]
+[ext_resource type="Texture2D" uid="uid://dt7aoibt6a5w" path="res://Assets/Tutorial/JA/readbook2.png" id="11_fccg3"]
+[ext_resource type="Texture2D" uid="uid://b0bgr32lhi3fm" path="res://Assets/Tutorial/ClinicalLog.png" id="11_yosn8"]
+[ext_resource type="Texture2D" uid="uid://ckhih0ucwubs3" path="res://Assets/Tutorial/Prescription.png" id="12_b3wpr"]
+[ext_resource type="Texture2D" uid="uid://ddlj0ul1aghyi" path="res://Assets/Tutorial/KO/readbook2.png" id="12_yns7e"]
+[ext_resource type="Texture2D" uid="uid://dbn0j2lsqkbvm" path="res://Assets/Tutorial/TW/readbook2.png" id="13_oacp2"]
+[ext_resource type="Texture2D" uid="uid://q5srhgkyitr0" path="res://Assets/Tutorial/EN/readbook3.png" id="15_o68cm"]
+[ext_resource type="Texture2D" uid="uid://c7khc7lyi7ueo" path="res://Assets/Tutorial/JA/readbook3.png" id="16_dsxq8"]
+[ext_resource type="Texture2D" uid="uid://co3wayeaf0mug" path="res://Assets/Tutorial/Prescription2.png" id="17_nj7cn"]
+[ext_resource type="Texture2D" uid="uid://bhnor3uj330fx" path="res://Assets/Tutorial/KO/readbook3.png" id="17_qtc5s"]
+[ext_resource type="Texture2D" uid="uid://chtqtbs03euay" path="res://Assets/Tutorial/Prescription3.png" id="18_57orn"]
+[ext_resource type="Texture2D" uid="uid://bidd1sn3bdd1w" path="res://Assets/Tutorial/TW/readbook3.png" id="18_oesog"]
+[ext_resource type="Texture2D" uid="uid://bh1r83iclp6a1" path="res://Assets/Tutorial/EN/readbook4.png" id="20_naunx"]
+[ext_resource type="Texture2D" uid="uid://ccnp6dbu1mxjb" path="res://Assets/Tutorial/JA/readbook4.png" id="21_040kk"]
+[ext_resource type="Texture2D" uid="uid://dhe2pyx81fdwc" path="res://Assets/Tutorial/KO/readbook4.png" id="22_7t4vc"]
+[ext_resource type="Texture2D" uid="uid://bty3g351cb8sw" path="res://Assets/Tutorial/TW/readbook4.png" id="23_m0wbe"]
+[ext_resource type="Texture2D" uid="uid://b8fne35b8ie6r" path="res://Assets/Tutorial/EN/readbook5.png" id="25_bmmxw"]
+[ext_resource type="Texture2D" uid="uid://c8a0tndxhrppf" path="res://Assets/Tutorial/JA/readbook5.png" id="26_thfgt"]
+[ext_resource type="Texture2D" uid="uid://clt0pf1is5qwe" path="res://Assets/Tutorial/KO/readbook5.png" id="27_ntc74"]
+[ext_resource type="Texture2D" uid="uid://dx5scvla5qd35" path="res://Assets/Tutorial/TW/readbook5.png" id="28_ohqjn"]
+[ext_resource type="Texture2D" uid="uid://r26fhc8nr5bu" path="res://Assets/Tutorial/EN/clinic.png" id="34_1aif1"]
+[ext_resource type="Texture2D" uid="uid://du2q7qo6ljie8" path="res://Assets/Tutorial/JA/clinic.png" id="35_3nt4p"]
+[ext_resource type="Texture2D" uid="uid://ggd38rwmfqmm" path="res://Assets/Tutorial/EN/pulse.png" id="35_4y14m"]
+[ext_resource type="Texture2D" uid="uid://s2borea3tvj4" path="res://Assets/Tutorial/KO/clinic.png" id="36_bjwmh"]
+[ext_resource type="Texture2D" uid="uid://icplbkwdrvdh" path="res://Assets/Tutorial/JA/pulse.png" id="36_brqn2"]
+[ext_resource type="Texture2D" uid="uid://b285b4kpci5g1" path="res://Assets/Tutorial/TW/clinic.png" id="37_klix2"]
+[ext_resource type="Texture2D" uid="uid://b1yf6x71s3l3o" path="res://Assets/Tutorial/KO/pulse.png" id="37_vct02"]
+[ext_resource type="Texture2D" uid="uid://b6w2uypnbj78k" path="res://Assets/Tutorial/TW/pulse.png" id="38_2lf4i"]
+[ext_resource type="Texture2D" uid="uid://dqrt17uvi3vqh" path="res://Assets/Tutorial/EN/ClinicalLog.png" id="40_1aif1"]
+[ext_resource type="Texture2D" uid="uid://byvj831flci45" path="res://Assets/Tutorial/JA/ClinicalLog.png" id="41_3nt4p"]
+[ext_resource type="Texture2D" uid="uid://brkpn4wvptaqr" path="res://Assets/Tutorial/KO/ClinicalLog.png" id="42_bjwmh"]
+[ext_resource type="Texture2D" uid="uid://c0riymk6rl357" path="res://Assets/Tutorial/TW/ClinicalLog.png" id="43_klix2"]
+[ext_resource type="Texture2D" uid="uid://c6jcjk7uur37p" path="res://Assets/Tutorial/EN/Prescription.png" id="45_jctog"]
+[ext_resource type="Texture2D" uid="uid://bkwbcu11obv33" path="res://Assets/Tutorial/JA/Prescription.png" id="46_dr7wh"]
+[ext_resource type="Texture2D" uid="uid://o6i4oxivwh15" path="res://Assets/Tutorial/KO/Prescription.png" id="47_qgxxb"]
+[ext_resource type="Texture2D" uid="uid://ctpwno3wgrn76" path="res://Assets/Tutorial/TW/Prescription.png" id="48_wkdp6"]
+[ext_resource type="Texture2D" uid="uid://c83qlm0e3hvxk" path="res://Assets/Tutorial/EN/Prescription2.png" id="50_i2aem"]
+[ext_resource type="Texture2D" uid="uid://chb6f774wt2ba" path="res://Assets/Tutorial/JA/Prescription2.png" id="51_4hxqh"]
+[ext_resource type="Texture2D" uid="uid://014cl4dky3u" path="res://Assets/Tutorial/KO/Prescription2.png" id="52_x777i"]
+[ext_resource type="Texture2D" uid="uid://bjgoo3a7m27ut" path="res://Assets/Tutorial/TW/Prescription2.png" id="53_mvaha"]
+[ext_resource type="Texture2D" uid="uid://du12s5pcjh47k" path="res://Assets/Tutorial/EN/Prescription3.png" id="55_ti7kw"]
+[ext_resource type="Texture2D" uid="uid://dhsjtu02ybmda" path="res://Assets/Tutorial/JA/Prescription3.png" id="56_psj02"]
+[ext_resource type="Texture2D" uid="uid://ddgb7o3w623p7" path="res://Assets/Tutorial/KO/Prescription3.png" id="57_weln6"]
+[ext_resource type="Texture2D" uid="uid://d1c4453vo7of3" path="res://Assets/Tutorial/TW/Prescription3.png" id="58_51imw"]
+
+[sub_resource type="Resource" id="TutorialSlide_1"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_01_TITLE"
+description = "UI_TUTORIAL_NIGHT_01_DESCRIPTION"
+image = ExtResource("3_t4jru")
+
+[sub_resource type="Resource" id="TutorialSlide_2"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_02_TITLE"
+description = "UI_TUTORIAL_NIGHT_02_DESCRIPTION"
+image = ExtResource("4_b3wpr")
+image_zh_tw = ExtResource("8_1bnwc")
+image_en = ExtResource("5_us5u2")
+image_ja = ExtResource("6_n2jgo")
+image_ko = ExtResource("7_ncwk2")
+
+[sub_resource type="Resource" id="TutorialSlide_3"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_03_TITLE"
+description = "UI_TUTORIAL_NIGHT_03_DESCRIPTION"
+image = ExtResource("5_jp6bf")
+image_zh_tw = ExtResource("13_oacp2")
+image_en = ExtResource("10_it0qx")
+image_ja = ExtResource("11_fccg3")
+image_ko = ExtResource("12_yns7e")
+
+[sub_resource type="Resource" id="TutorialSlide_4"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_04_TITLE"
+description = "UI_TUTORIAL_NIGHT_04_DESCRIPTION"
+image = ExtResource("4_0xbrs")
+image_zh_tw = ExtResource("18_oesog")
+image_en = ExtResource("15_o68cm")
+image_ja = ExtResource("16_dsxq8")
+image_ko = ExtResource("17_qtc5s")
+
+[sub_resource type="Resource" id="Resource_i02uo"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_05_TITLE"
+description = "UI_TUTORIAL_NIGHT_05_DESCRIPTION"
+image = ExtResource("7_nj7cn")
+image_zh_tw = ExtResource("23_m0wbe")
+image_en = ExtResource("20_naunx")
+image_ja = ExtResource("21_040kk")
+image_ko = ExtResource("22_7t4vc")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_3ilc3"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_06_TITLE"
+description = "UI_TUTORIAL_NIGHT_06_DESCRIPTION"
+image = ExtResource("7_b3wpr")
+image_zh_tw = ExtResource("28_ohqjn")
+image_en = ExtResource("25_bmmxw")
+image_ja = ExtResource("26_thfgt")
+image_ko = ExtResource("27_ntc74")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_yosn8"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_07_TITLE"
+description = "UI_TUTORIAL_NIGHT_07_DESCRIPTION"
+image = ExtResource("5_spwkb")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_b3wpr"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_08_TITLE"
+description = "UI_TUTORIAL_NIGHT_08_DESCRIPTION"
+image = ExtResource("6_64xyy")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_jp6bf"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_09_TITLE"
+description = "UI_TUTORIAL_NIGHT_09_DESCRIPTION"
+image = ExtResource("7_go6xm")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_nj7cn"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_10_TITLE"
+description = "UI_TUTORIAL_NIGHT_10_DESCRIPTION"
+image = ExtResource("8_p66ju")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_57orn"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_NIGHT_11_TITLE"
+description = "UI_TUTORIAL_NIGHT_11_DESCRIPTION"
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_32e8r"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_DAY_01_TITLE"
+description = "UI_TUTORIAL_DAY_01_DESCRIPTION"
+image = ExtResource("9_p66ju")
+image_zh_tw = ExtResource("37_klix2")
+image_en = ExtResource("34_1aif1")
+image_ja = ExtResource("35_3nt4p")
+image_ko = ExtResource("36_bjwmh")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_kif1q"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_DAY_02_TITLE"
+description = "UI_TUTORIAL_DAY_02_DESCRIPTION"
+image = ExtResource("10_3ilc3")
+image_zh_tw = ExtResource("38_2lf4i")
+image_en = ExtResource("35_4y14m")
+image_ja = ExtResource("36_brqn2")
+image_ko = ExtResource("37_vct02")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_7ieny"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_DAY_03_TITLE"
+description = "UI_TUTORIAL_DAY_03_DESCRIPTION"
+image = ExtResource("11_yosn8")
+image_zh_tw = ExtResource("43_klix2")
+image_en = ExtResource("40_1aif1")
+image_ja = ExtResource("41_3nt4p")
+image_ko = ExtResource("42_bjwmh")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_fe0ni"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_DAY_04_TITLE"
+description = "UI_TUTORIAL_DAY_04_DESCRIPTION"
+image = ExtResource("12_b3wpr")
+image_zh_tw = ExtResource("48_wkdp6")
+image_en = ExtResource("45_jctog")
+image_ja = ExtResource("46_dr7wh")
+image_ko = ExtResource("47_qgxxb")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_fh8en"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_DAY_05_TITLE"
+description = "UI_TUTORIAL_DAY_05_DESCRIPTION"
+image = ExtResource("17_nj7cn")
+image_zh_tw = ExtResource("53_mvaha")
+image_en = ExtResource("50_i2aem")
+image_ja = ExtResource("51_4hxqh")
+image_ko = ExtResource("52_x777i")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="Resource" id="Resource_t8c5g"]
+script = ExtResource("3_slide_data")
+title = "UI_TUTORIAL_DAY_06_TITLE"
+description = "UI_TUTORIAL_DAY_06_DESCRIPTION"
+image = ExtResource("18_57orn")
+image_zh_tw = ExtResource("58_51imw")
+image_en = ExtResource("55_ti7kw")
+image_ja = ExtResource("56_psj02")
+image_ko = ExtResource("57_weln6")
+metadata/_custom_type_script = "uid://dyml45imq64mo"
+
+[sub_resource type="StyleBoxFlat" id="StyleWindow"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.16, 0.1, 0.06, 0.985)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.59, 0.47, 0.275, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleButton"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.38, 0.17, 0.105, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.58, 0.47, 0.28, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleButtonPressed"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.25, 0.105, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.62, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleButtonHover"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.52, 0.25, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.77, 0.62, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleImage"]
+bg_color = Color(0.3, 0.21, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.35, 0.22, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleText"]
+bg_color = Color(0.83, 0.79, 0.68, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.29, 0.18, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleButtonDisabled"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.34, 0.3, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.29, 0.24, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TutorialWindow" type="Control" unique_id=2105242267]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_script")
+slides = Array[ExtResource("3_slide_data")]([SubResource("TutorialSlide_1"), SubResource("TutorialSlide_2"), SubResource("TutorialSlide_3"), SubResource("TutorialSlide_4"), SubResource("Resource_i02uo"), SubResource("Resource_3ilc3"), SubResource("Resource_yosn8"), SubResource("Resource_b3wpr"), SubResource("Resource_jp6bf"), SubResource("Resource_nj7cn"), SubResource("Resource_57orn")])
+day_slides = Array[ExtResource("3_slide_data")]([SubResource("Resource_32e8r"), SubResource("Resource_kif1q"), SubResource("Resource_7ieny"), SubResource("Resource_fe0ni"), SubResource("Resource_fh8en"), SubResource("Resource_t8c5g")])
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=292098951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.018, 0.021, 0.018, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1100066923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WindowPanel" type="PanelContainer" parent="CenterContainer" unique_id=1393167286]
+custom_minimum_size = Vector2(1540, 780)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleWindow")
+
+[node name="OuterMargin" type="MarginContainer" parent="CenterContainer/WindowPanel" unique_id=496999107]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="RootVBox" type="VBoxContainer" parent="CenterContainer/WindowPanel/OuterMargin" unique_id=2016074369]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox" unique_id=1659220219]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="WindowTitle" type="Label" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Header" unique_id=945240731]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.79, 0.58, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 38
+text = "UI_TUTORIAL_WINDOW_TITLE"
+vertical_alignment = 1
+
+[node name="HeaderSpacer" type="Control" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Header" unique_id=380890019]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseButton" type="Button" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Header" unique_id=387584019]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.86, 0.8, 0.67, 1)
+theme_override_colors/font_hover_color = Color(1, 0.91, 0.7, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleButton")
+theme_override_styles/pressed = SubResource("StyleButtonPressed")
+theme_override_styles/hover = SubResource("StyleButtonHover")
+text = "×"
+
+[node name="HeaderSeparator" type="HSeparator" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox" unique_id=1650958635]
+layout_mode = 2
+
+[node name="Content" type="HBoxContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox" unique_id=1146433736]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="ImagePanel" type="PanelContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content" unique_id=1608973433]
+custom_minimum_size = Vector2(980, 620)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleImage")
+
+[node name="ImageMargin" type="MarginContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/ImagePanel" unique_id=2025279637]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ImageArea" type="Control" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/ImagePanel/ImageMargin" unique_id=572143669]
+clip_contents = true
+layout_mode = 2
+
+[node name="PageImage" type="TextureRect" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/ImagePanel/ImageMargin/ImageArea" unique_id=729693046]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextPanel" type="PanelContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content" unique_id=1353612378]
+custom_minimum_size = Vector2(440, 620)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleText")
+
+[node name="TextMargin" type="MarginContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel" unique_id=2104106691]
+layout_mode = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 32
+
+[node name="TextVBox" type="VBoxContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin" unique_id=881676569]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox" unique_id=1306691442]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13, 0.15, 0.12, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 36
+text = "UI_TUTORIAL_DAY_01_TITLE"
+autowrap_mode = 3
+
+[node name="TitleSeparator" type="HSeparator" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox" unique_id=1763274008]
+layout_mode = 2
+
+[node name="DescriptionLabel" type="Label" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox" unique_id=1562232342]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.17, 0.18, 0.15, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 25
+text = "UI_TUTORIAL_DAY_01_DESCRIPTION"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="KeyboardHint" type="Label" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox" unique_id=2004421132]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.25, 0.19, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 17
+text = "UI_TUTORIAL_KEYBOARD_HINT"
+horizontal_alignment = 1
+
+[node name="Navigation" type="HBoxContainer" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox" unique_id=1480369125]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PreviousButton" type="Button" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox/Navigation" unique_id=63656737]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.89, 0.83, 0.68, 1)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.72, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleButton")
+theme_override_styles/pressed = SubResource("StyleButtonPressed")
+theme_override_styles/hover = SubResource("StyleButtonHover")
+theme_override_styles/disabled = SubResource("StyleButtonDisabled")
+text = "UI_TUTORIAL_PREVIOUS"
+
+[node name="PageIndicator" type="Label" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox/Navigation" unique_id=1003053413]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.23, 0.24, 0.2, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 21
+text = "1 / 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="CenterContainer/WindowPanel/OuterMargin/RootVBox/Content/TextPanel/TextMargin/TextVBox/Navigation" unique_id=629996661]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.87, 0.67, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.73, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleButton")
+theme_override_styles/pressed = SubResource("StyleButtonPressed")
+theme_override_styles/hover = SubResource("StyleButtonHover")
+theme_override_styles/disabled = SubResource("StyleButtonDisabled")
+text = "UI_TUTORIAL_NEXT"
