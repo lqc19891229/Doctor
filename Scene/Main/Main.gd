@@ -92,7 +92,6 @@ var tutorial_window: Node = null
 # Clinic / Night 改为常驻实例：每种场景整局最多实例化一次。
 # 切换昼夜时只隐藏并禁用处理，不再 queue_free + instantiate。
 var clinic_scene_instance: Node = null
-var clinic_settings_paused := false
 var night_scene_instance: Node = null
 
 # 剧情结束后要回到的目标。
@@ -808,6 +807,14 @@ func _on_quit_game_button_pressed() -> void:
 # =========================================================
 # Pause Menu / Settings
 # =========================================================
+func _on_clinic_menu_pressed() -> void:
+	if current_scene != clinic_scene_instance or clinic_to_night_transition_active:
+		return
+	if get_tree().paused or is_instance_valid(current_story_scene):
+		return
+	_on_pause_toggle_requested()
+
+
 func _on_pause_toggle_requested() -> void:
 	# 教学窗口自己处理 ESC，不允许其打开时切换暂停菜单。
 	if is_instance_valid(tutorial_window) and (tutorial_window as Control).visible:
@@ -999,20 +1006,6 @@ func _on_pause_load_game_requested(slot_index: int) -> void:
 		_enter_night()
 
 
-func _on_clinic_settings_pressed() -> void:
-	if current_scene != clinic_scene_instance or clinic_to_night_transition_active:
-		return
-	if get_tree().paused or settings_layer.visible or is_instance_valid(current_story_scene):
-		return
-	if is_instance_valid(tutorial_window) and (tutorial_window as Control).visible:
-		return
-
-	# 仅快捷入口自行暂停。暂停菜单打开的设置仍由暂停菜单负责恢复。
-	clinic_settings_paused = true
-	get_tree().paused = true
-	_open_settings_menu()
-
-
 func _open_settings_menu() -> void:
 	if settings_layer == null:
 		return
@@ -1040,9 +1033,6 @@ func _close_settings_menu(emit_closed_signal: bool = true) -> void:
 
 
 func _on_settings_closed() -> void:
-	if clinic_settings_paused:
-		clinic_settings_paused = false
-		get_tree().paused = false
 	_set_pause_menu_input_enabled(true)
 	if pause_menu_layer != null and pause_menu_layer.has_method("refresh_language"):
 		pause_menu_layer.call("refresh_language")
@@ -2081,7 +2071,7 @@ func _get_or_create_clinic_scene() -> Node:
 
 	clinic_scene_instance = CLINIC_SCENE.instantiate()
 	var shortcut := clinic_scene_instance.get_node("%ClinicSettingsButton") as Button
-	shortcut.pressed.connect(_on_clinic_settings_pressed)
+	shortcut.pressed.connect(_on_clinic_menu_pressed)
 	current_scene_root.add_child(clinic_scene_instance)
 	_set_scene_active(clinic_scene_instance, false)
 
