@@ -807,8 +807,8 @@ func _on_quit_game_button_pressed() -> void:
 # =========================================================
 # Pause Menu / Settings
 # =========================================================
-func _on_clinic_menu_pressed() -> void:
-	if current_scene != clinic_scene_instance or clinic_to_night_transition_active:
+func _on_top_bar_menu_pressed(source: Node) -> void:
+	if current_scene != source or clinic_to_night_transition_active:
 		return
 	if get_tree().paused or is_instance_valid(current_story_scene):
 		return
@@ -2071,7 +2071,7 @@ func _get_or_create_clinic_scene() -> Node:
 
 	clinic_scene_instance = CLINIC_SCENE.instantiate()
 	var shortcut := clinic_scene_instance.get_node("%ClinicSettingsButton") as Button
-	shortcut.pressed.connect(_on_clinic_menu_pressed)
+	shortcut.pressed.connect(_on_top_bar_menu_pressed.bind(clinic_scene_instance))
 	current_scene_root.add_child(clinic_scene_instance)
 	_set_scene_active(clinic_scene_instance, false)
 
@@ -2083,6 +2083,8 @@ func _get_or_create_night_scene() -> Node:
 		return night_scene_instance
 
 	night_scene_instance = NIGHT_SCENE.instantiate()
+	var shortcut := night_scene_instance.get_node("%NightMenuButton") as Button
+	shortcut.pressed.connect(_on_top_bar_menu_pressed.bind(night_scene_instance))
 	current_scene_root.add_child(night_scene_instance)
 	_set_scene_active(night_scene_instance, false)
 
